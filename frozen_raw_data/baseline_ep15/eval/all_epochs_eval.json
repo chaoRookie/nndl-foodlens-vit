@@ -1,0 +1,854 @@
+{
+  "run_dir": "/home/feifei/nndl-foodlens-vit/runs/baseline_ep15",
+  "primary_metric": "CIDEr-D",
+  "champion": {
+    "epoch": 13,
+    "checkpoint": "epoch_13.pt",
+    "val_loss": 3.5602127479548282,
+    "scaled_scores": {
+      "BLEU@1": 35.5977,
+      "BLEU@2": 20.105,
+      "BLEU@3": 12.2407,
+      "BLEU@4": 7.6215,
+      "ROUGE-L": 31.498,
+      "METEOR": 14.6052,
+      "CIDEr-D": 71.0155,
+      "SPICE": 19.0783
+    },
+    "raw_scores": {
+      "BLEU@1": 0.35597690912644864,
+      "BLEU@2": 0.20105045488765783,
+      "BLEU@3": 0.12240721185508267,
+      "BLEU@4": 0.07621494456856508,
+      "ROUGE-L": 0.3149802781445517,
+      "METEOR": 0.1460520669878641,
+      "CIDEr-D": 0.710154992530188,
+      "SPICE": 0.19078328876885653
+    },
+    "generation_elapsed_sec": 28.431,
+    "scoring_elapsed_sec": 42.543
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "checkpoint": "epoch_01.pt",
+      "val_loss": 5.029215511142924,
+      "scaled_scores": {
+        "BLEU@1": 23.0155,
+        "BLEU@2": 10.2587,
+        "BLEU@3": 5.0191,
+        "BLEU@4": 2.194,
+        "ROUGE-L": 20.2697,
+        "METEOR": 7.0271,
+        "CIDEr-D": 9.2738,
+        "SPICE": 7.5045
+      },
+      "raw_scores": {
+        "BLEU@1": 0.23015513983873362,
+        "BLEU@2": 0.10258745174564574,
+        "BLEU@3": 0.05019116101552932,
+        "BLEU@4": 0.021939694240315038,
+        "ROUGE-L": 0.20269688145488474,
+        "METEOR": 0.07027113328291001,
+        "CIDEr-D": 0.0927384106278884,
+        "SPICE": 0.07504532000107221
+      },
+      "generation_elapsed_sec": 28.978,
+      "scoring_elapsed_sec": 57.95
+    },
+    {
+      "epoch": 2,
+      "checkpoint": "epoch_02.pt",
+      "val_loss": 4.486061010858282,
+      "scaled_scores": {
+        "BLEU@1": 28.4989,
+        "BLEU@2": 13.5923,
+        "BLEU@3": 6.923,
+        "BLEU@4": 3.5567,
+        "ROUGE-L": 24.6625,
+        "METEOR": 9.5047,
+        "CIDEr-D": 19.2269,
+        "SPICE": 10.0489
+      },
+      "raw_scores": {
+        "BLEU@1": 0.28498924928987673,
+        "BLEU@2": 0.1359228052850525,
+        "BLEU@3": 0.06923038957304763,
+        "BLEU@4": 0.035566641292637494,
+        "ROUGE-L": 0.2466253893895094,
+        "METEOR": 0.09504694214381249,
+        "CIDEr-D": 0.19226949023573173,
+        "SPICE": 0.10048925225734921
+      },
+      "generation_elapsed_sec": 23.214,
+      "scoring_elapsed_sec": 42.833
+    },
+    {
+      "epoch": 3,
+      "checkpoint": "epoch_03.pt",
+      "val_loss": 4.158093936753162,
+      "scaled_scores": {
+        "BLEU@1": 28.7084,
+        "BLEU@2": 14.0872,
+        "BLEU@3": 7.2684,
+        "BLEU@4": 3.6401,
+        "ROUGE-L": 26.2384,
+        "METEOR": 10.3011,
+        "CIDEr-D": 25.1111,
+        "SPICE": 11.7553
+      },
+      "raw_scores": {
+        "BLEU@1": 0.2870838339040963,
+        "BLEU@2": 0.1408718703803519,
+        "BLEU@3": 0.072684070347643,
+        "BLEU@4": 0.036401439948339075,
+        "ROUGE-L": 0.2623835128007527,
+        "METEOR": 0.10301112723267086,
+        "CIDEr-D": 0.25111109642467017,
+        "SPICE": 0.11755291741146234
+      },
+      "generation_elapsed_sec": 22.215,
+      "scoring_elapsed_sec": 40.321
+    },
+    {
+      "epoch": 4,
+      "checkpoint": "epoch_04.pt",
+      "val_loss": 3.9064847877057383,
+      "scaled_scores": {
+        "BLEU@1": 28.7394,
+        "BLEU@2": 14.6292,
+        "BLEU@3": 7.9431,
+        "BLEU@4": 4.1842,
+        "ROUGE-L": 27.0625,
+        "METEOR": 10.7619,
+        "CIDEr-D": 30.9544,
+        "SPICE": 12.8411
+      },
+      "raw_scores": {
+        "BLEU@1": 0.287393754759957,
+        "BLEU@2": 0.14629220740520285,
+        "BLEU@3": 0.07943117502672432,
+        "BLEU@4": 0.041841663830749366,
+        "ROUGE-L": 0.2706251538508647,
+        "METEOR": 0.10761921773241512,
+        "CIDEr-D": 0.3095435241491787,
+        "SPICE": 0.1284108740920318
+      },
+      "generation_elapsed_sec": 22.167,
+      "scoring_elapsed_sec": 40.249
+    },
+    {
+      "epoch": 5,
+      "checkpoint": "epoch_05.pt",
+      "val_loss": 3.7620606929462332,
+      "scaled_scores": {
+        "BLEU@1": 31.1229,
+        "BLEU@2": 16.4546,
+        "BLEU@3": 9.3385,
+        "BLEU@4": 5.2879,
+        "ROUGE-L": 28.1367,
+        "METEOR": 11.4318,
+        "CIDEr-D": 37.3483,
+        "SPICE": 14.2411
+      },
+      "raw_scores": {
+        "BLEU@1": 0.3112287727178529,
+        "BLEU@2": 0.16454616634582978,
+        "BLEU@3": 0.09338544509221175,
+        "BLEU@4": 0.05287850750778577,
+        "ROUGE-L": 0.28136717285035695,
+        "METEOR": 0.11431820560975962,
+        "CIDEr-D": 0.3734832616239851,
+        "SPICE": 0.14241059299491524
+      },
+      "generation_elapsed_sec": 23.061,
+      "scoring_elapsed_sec": 42.409
+    },
+    {
+      "epoch": 6,
+      "checkpoint": "epoch_06.pt",
+      "val_loss": 3.653082734179657,
+      "scaled_scores": {
+        "BLEU@1": 30.8087,
+        "BLEU@2": 16.314,
+        "BLEU@3": 9.4118,
+        "BLEU@4": 5.3823,
+        "ROUGE-L": 28.4658,
+        "METEOR": 11.8761,
+        "CIDEr-D": 43.2477,
+        "SPICE": 15.0142
+      },
+      "raw_scores": {
+        "BLEU@1": 0.3080874917499739,
+        "BLEU@2": 0.16314024854680959,
+        "BLEU@3": 0.09411755193183051,
+        "BLEU@4": 0.05382324436027699,
+        "ROUGE-L": 0.2846576163052491,
+        "METEOR": 0.11876057107025609,
+        "CIDEr-D": 0.43247695709220557,
+        "SPICE": 0.15014173021368238
+      },
+      "generation_elapsed_sec": 21.361,
+      "scoring_elapsed_sec": 41.483
+    },
+    {
+      "epoch": 7,
+      "checkpoint": "epoch_07.pt",
+      "val_loss": 3.590390770417183,
+      "scaled_scores": {
+        "BLEU@1": 31.6177,
+        "BLEU@2": 17.4185,
+        "BLEU@3": 10.3175,
+        "BLEU@4": 6.1306,
+        "ROUGE-L": 29.6762,
+        "METEOR": 12.4235,
+        "CIDEr-D": 50.1534,
+        "SPICE": 16.126
+      },
+      "raw_scores": {
+        "BLEU@1": 0.3161767632904289,
+        "BLEU@2": 0.17418506271139728,
+        "BLEU@3": 0.1031749593567185,
+        "BLEU@4": 0.061305886995160305,
+        "ROUGE-L": 0.29676228951932526,
+        "METEOR": 0.1242349516050359,
+        "CIDEr-D": 0.501534025192676,
+        "SPICE": 0.16125950853426066
+      },
+      "generation_elapsed_sec": 26.747,
+      "scoring_elapsed_sec": 40.89
+    },
+    {
+      "epoch": 8,
+      "checkpoint": "epoch_08.pt",
+      "val_loss": 3.5319922626067757,
+      "scaled_scores": {
+        "BLEU@1": 31.346,
+        "BLEU@2": 17.556,
+        "BLEU@3": 10.5419,
+        "BLEU@4": 6.3918,
+        "ROUGE-L": 30.3532,
+        "METEOR": 12.875,
+        "CIDEr-D": 55.9443,
+        "SPICE": 17.6395
+      },
+      "raw_scores": {
+        "BLEU@1": 0.31346033746845836,
+        "BLEU@2": 0.17556003358018302,
+        "BLEU@3": 0.10541926022371792,
+        "BLEU@4": 0.0639179079827284,
+        "ROUGE-L": 0.3035320497761056,
+        "METEOR": 0.12874993713425484,
+        "CIDEr-D": 0.5594426322693852,
+        "SPICE": 0.1763945742233553
+      },
+      "generation_elapsed_sec": 25.73,
+      "scoring_elapsed_sec": 40.021
+    },
+    {
+      "epoch": 9,
+      "checkpoint": "epoch_09.pt",
+      "val_loss": 3.5108322665772973,
+      "scaled_scores": {
+        "BLEU@1": 32.4339,
+        "BLEU@2": 18.1952,
+        "BLEU@3": 11.0233,
+        "BLEU@4": 6.6939,
+        "ROUGE-L": 30.6014,
+        "METEOR": 13.2835,
+        "CIDEr-D": 60.3373,
+        "SPICE": 17.8896
+      },
+      "raw_scores": {
+        "BLEU@1": 0.3243392383203003,
+        "BLEU@2": 0.1819521483247471,
+        "BLEU@3": 0.11023264276239819,
+        "BLEU@4": 0.06693859163491513,
+        "ROUGE-L": 0.3060138023744332,
+        "METEOR": 0.13283490178711665,
+        "CIDEr-D": 0.6033731740790818,
+        "SPICE": 0.1788955735226996
+      },
+      "generation_elapsed_sec": 26.28,
+      "scoring_elapsed_sec": 40.848
+    },
+    {
+      "epoch": 10,
+      "checkpoint": "epoch_10.pt",
+      "val_loss": 3.492834756350567,
+      "scaled_scores": {
+        "BLEU@1": 33.8202,
+        "BLEU@2": 19.1683,
+        "BLEU@3": 11.68,
+        "BLEU@4": 7.0786,
+        "ROUGE-L": 30.998,
+        "METEOR": 13.9432,
+        "CIDEr-D": 63.6485,
+        "SPICE": 18.5865
+      },
+      "raw_scores": {
+        "BLEU@1": 0.3382016149756203,
+        "BLEU@2": 0.1916834504547493,
+        "BLEU@3": 0.11680002895265283,
+        "BLEU@4": 0.0707859635602096,
+        "ROUGE-L": 0.3099795194085813,
+        "METEOR": 0.13943190103165606,
+        "CIDEr-D": 0.6364850342594102,
+        "SPICE": 0.18586532123127517
+      },
+      "generation_elapsed_sec": 20.828,
+      "scoring_elapsed_sec": 49.068
+    },
+    {
+      "epoch": 11,
+      "checkpoint": "epoch_11.pt",
+      "val_loss": 3.510093391406023,
+      "scaled_scores": {
+        "BLEU@1": 34.5186,
+        "BLEU@2": 19.6319,
+        "BLEU@3": 11.8573,
+        "BLEU@4": 7.1924,
+        "ROUGE-L": 31.3606,
+        "METEOR": 14.1821,
+        "CIDEr-D": 66.9353,
+        "SPICE": 19.0132
+      },
+      "raw_scores": {
+        "BLEU@1": 0.3451862765951149,
+        "BLEU@2": 0.19631878294692834,
+        "BLEU@3": 0.11857290835812966,
+        "BLEU@4": 0.07192370360491986,
+        "ROUGE-L": 0.31360618436845483,
+        "METEOR": 0.14182061521198377,
+        "CIDEr-D": 0.6693534033660837,
+        "SPICE": 0.1901324764081647
+      },
+      "generation_elapsed_sec": 26.344,
+      "scoring_elapsed_sec": 42.43
+    },
+    {
+      "epoch": 12,
+      "checkpoint": "epoch_12.pt",
+      "val_loss": 3.532535445928877,
+      "scaled_scores": {
+        "BLEU@1": 34.2288,
+        "BLEU@2": 19.5197,
+        "BLEU@3": 11.8613,
+        "BLEU@4": 7.306,
+        "ROUGE-L": 31.2586,
+        "METEOR": 14.1549,
+        "CIDEr-D": 67.8915,
+        "SPICE": 19.0242
+      },
+      "raw_scores": {
+        "BLEU@1": 0.34228782577613104,
+        "BLEU@2": 0.19519700638176266,
+        "BLEU@3": 0.11861340354205344,
+        "BLEU@4": 0.07305973454543382,
+        "ROUGE-L": 0.3125862152379374,
+        "METEOR": 0.1415490603906269,
+        "CIDEr-D": 0.6789153915095479,
+        "SPICE": 0.19024214864527067
+      },
+      "generation_elapsed_sec": 27.55,
+      "scoring_elapsed_sec": 41.869
+    },
+    {
+      "epoch": 13,
+      "checkpoint": "epoch_13.pt",
+      "val_loss": 3.5602127479548282,
+      "scaled_scores": {
+        "BLEU@1": 35.5977,
+        "BLEU@2": 20.105,
+        "BLEU@3": 12.2407,
+        "BLEU@4": 7.6215,
+        "ROUGE-L": 31.498,
+        "METEOR": 14.6052,
+        "CIDEr-D": 71.0155,
+        "SPICE": 19.0783
+      },
+      "raw_scores": {
+        "BLEU@1": 0.35597690912644864,
+        "BLEU@2": 0.20105045488765783,
+        "BLEU@3": 0.12240721185508267,
+        "BLEU@4": 0.07621494456856508,
+        "ROUGE-L": 0.3149802781445517,
+        "METEOR": 0.1460520669878641,
+        "CIDEr-D": 0.710154992530188,
+        "SPICE": 0.19078328876885653
+      },
+      "generation_elapsed_sec": 28.431,
+      "scoring_elapsed_sec": 42.543
+    },
+    {
+      "epoch": 14,
+      "checkpoint": "epoch_14.pt",
+      "val_loss": 3.6096082779396332,
+      "scaled_scores": {
+        "BLEU@1": 35.2582,
+        "BLEU@2": 20.0021,
+        "BLEU@3": 12.1269,
+        "BLEU@4": 7.42,
+        "ROUGE-L": 31.4177,
+        "METEOR": 14.4982,
+        "CIDEr-D": 70.4408,
+        "SPICE": 19.0054
+      },
+      "raw_scores": {
+        "BLEU@1": 0.352581521897728,
+        "BLEU@2": 0.20002118948446154,
+        "BLEU@3": 0.12126882945889829,
+        "BLEU@4": 0.07419958834837939,
+        "ROUGE-L": 0.3141768070011046,
+        "METEOR": 0.1449822831664195,
+        "CIDEr-D": 0.7044083976340965,
+        "SPICE": 0.19005405291929606
+      },
+      "generation_elapsed_sec": 28.11,
+      "scoring_elapsed_sec": 42.334
+    },
+    {
+      "epoch": 15,
+      "checkpoint": "epoch_15.pt",
+      "val_loss": 3.6498389253979764,
+      "scaled_scores": {
+        "BLEU@1": 34.3742,
+        "BLEU@2": 19.3401,
+        "BLEU@3": 11.6236,
+        "BLEU@4": 7.0748,
+        "ROUGE-L": 31.0443,
+        "METEOR": 14.3146,
+        "CIDEr-D": 69.1147,
+        "SPICE": 18.8777
+      },
+      "raw_scores": {
+        "BLEU@1": 0.34374179224624857,
+        "BLEU@2": 0.19340050665189656,
+        "BLEU@3": 0.11623592111374896,
+        "BLEU@4": 0.07074816625548054,
+        "ROUGE-L": 0.3104429639450107,
+        "METEOR": 0.1431464371004198,
+        "CIDEr-D": 0.6911469536136754,
+        "SPICE": 0.1887769783969811
+      },
+      "generation_elapsed_sec": 29.292,
+      "scoring_elapsed_sec": 41.355
+    }
+  ],
+  "ranked": [
+    {
+      "epoch": 13,
+      "checkpoint": "epoch_13.pt",
+      "val_loss": 3.5602127479548282,
+      "scaled_scores": {
+        "BLEU@1": 35.5977,
+        "BLEU@2": 20.105,
+        "BLEU@3": 12.2407,
+        "BLEU@4": 7.6215,
+        "ROUGE-L": 31.498,
+        "METEOR": 14.6052,
+        "CIDEr-D": 71.0155,
+        "SPICE": 19.0783
+      },
+      "raw_scores": {
+        "BLEU@1": 0.35597690912644864,
+        "BLEU@2": 0.20105045488765783,
+        "BLEU@3": 0.12240721185508267,
+        "BLEU@4": 0.07621494456856508,
+        "ROUGE-L": 0.3149802781445517,
+        "METEOR": 0.1460520669878641,
+        "CIDEr-D": 0.710154992530188,
+        "SPICE": 0.19078328876885653
+      },
+      "generation_elapsed_sec": 28.431,
+      "scoring_elapsed_sec": 42.543
+    },
+    {
+      "epoch": 14,
+      "checkpoint": "epoch_14.pt",
+      "val_loss": 3.6096082779396332,
+      "scaled_scores": {
+        "BLEU@1": 35.2582,
+        "BLEU@2": 20.0021,
+        "BLEU@3": 12.1269,
+        "BLEU@4": 7.42,
+        "ROUGE-L": 31.4177,
+        "METEOR": 14.4982,
+        "CIDEr-D": 70.4408,
+        "SPICE": 19.0054
+      },
+      "raw_scores": {
+        "BLEU@1": 0.352581521897728,
+        "BLEU@2": 0.20002118948446154,
+        "BLEU@3": 0.12126882945889829,
+        "BLEU@4": 0.07419958834837939,
+        "ROUGE-L": 0.3141768070011046,
+        "METEOR": 0.1449822831664195,
+        "CIDEr-D": 0.7044083976340965,
+        "SPICE": 0.19005405291929606
+      },
+      "generation_elapsed_sec": 28.11,
+      "scoring_elapsed_sec": 42.334
+    },
+    {
+      "epoch": 15,
+      "checkpoint": "epoch_15.pt",
+      "val_loss": 3.6498389253979764,
+      "scaled_scores": {
+        "BLEU@1": 34.3742,
+        "BLEU@2": 19.3401,
+        "BLEU@3": 11.6236,
+        "BLEU@4": 7.0748,
+        "ROUGE-L": 31.0443,
+        "METEOR": 14.3146,
+        "CIDEr-D": 69.1147,
+        "SPICE": 18.8777
+      },
+      "raw_scores": {
+        "BLEU@1": 0.34374179224624857,
+        "BLEU@2": 0.19340050665189656,
+        "BLEU@3": 0.11623592111374896,
+        "BLEU@4": 0.07074816625548054,
+        "ROUGE-L": 0.3104429639450107,
+        "METEOR": 0.1431464371004198,
+        "CIDEr-D": 0.6911469536136754,
+        "SPICE": 0.1887769783969811
+      },
+      "generation_elapsed_sec": 29.292,
+      "scoring_elapsed_sec": 41.355
+    },
+    {
+      "epoch": 12,
+      "checkpoint": "epoch_12.pt",
+      "val_loss": 3.532535445928877,
+      "scaled_scores": {
+        "BLEU@1": 34.2288,
+        "BLEU@2": 19.5197,
+        "BLEU@3": 11.8613,
+        "BLEU@4": 7.306,
+        "ROUGE-L": 31.2586,
+        "METEOR": 14.1549,
+        "CIDEr-D": 67.8915,
+        "SPICE": 19.0242
+      },
+      "raw_scores": {
+        "BLEU@1": 0.34228782577613104,
+        "BLEU@2": 0.19519700638176266,
+        "BLEU@3": 0.11861340354205344,
+        "BLEU@4": 0.07305973454543382,
+        "ROUGE-L": 0.3125862152379374,
+        "METEOR": 0.1415490603906269,
+        "CIDEr-D": 0.6789153915095479,
+        "SPICE": 0.19024214864527067
+      },
+      "generation_elapsed_sec": 27.55,
+      "scoring_elapsed_sec": 41.869
+    },
+    {
+      "epoch": 11,
+      "checkpoint": "epoch_11.pt",
+      "val_loss": 3.510093391406023,
+      "scaled_scores": {
+        "BLEU@1": 34.5186,
+        "BLEU@2": 19.6319,
+        "BLEU@3": 11.8573,
+        "BLEU@4": 7.1924,
+        "ROUGE-L": 31.3606,
+        "METEOR": 14.1821,
+        "CIDEr-D": 66.9353,
+        "SPICE": 19.0132
+      },
+      "raw_scores": {
+        "BLEU@1": 0.3451862765951149,
+        "BLEU@2": 0.19631878294692834,
+        "BLEU@3": 0.11857290835812966,
+        "BLEU@4": 0.07192370360491986,
+        "ROUGE-L": 0.31360618436845483,
+        "METEOR": 0.14182061521198377,
+        "CIDEr-D": 0.6693534033660837,
+        "SPICE": 0.1901324764081647
+      },
+      "generation_elapsed_sec": 26.344,
+      "scoring_elapsed_sec": 42.43
+    },
+    {
+      "epoch": 10,
+      "checkpoint": "epoch_10.pt",
+      "val_loss": 3.492834756350567,
+      "scaled_scores": {
+        "BLEU@1": 33.8202,
+        "BLEU@2": 19.1683,
+        "BLEU@3": 11.68,
+        "BLEU@4": 7.0786,
+        "ROUGE-L": 30.998,
+        "METEOR": 13.9432,
+        "CIDEr-D": 63.6485,
+        "SPICE": 18.5865
+      },
+      "raw_scores": {
+        "BLEU@1": 0.3382016149756203,
+        "BLEU@2": 0.1916834504547493,
+        "BLEU@3": 0.11680002895265283,
+        "BLEU@4": 0.0707859635602096,
+        "ROUGE-L": 0.3099795194085813,
+        "METEOR": 0.13943190103165606,
+        "CIDEr-D": 0.6364850342594102,
+        "SPICE": 0.18586532123127517
+      },
+      "generation_elapsed_sec": 20.828,
+      "scoring_elapsed_sec": 49.068
+    },
+    {
+      "epoch": 9,
+      "checkpoint": "epoch_09.pt",
+      "val_loss": 3.5108322665772973,
+      "scaled_scores": {
+        "BLEU@1": 32.4339,
+        "BLEU@2": 18.1952,
+        "BLEU@3": 11.0233,
+        "BLEU@4": 6.6939,
+        "ROUGE-L": 30.6014,
+        "METEOR": 13.2835,
+        "CIDEr-D": 60.3373,
+        "SPICE": 17.8896
+      },
+      "raw_scores": {
+        "BLEU@1": 0.3243392383203003,
+        "BLEU@2": 0.1819521483247471,
+        "BLEU@3": 0.11023264276239819,
+        "BLEU@4": 0.06693859163491513,
+        "ROUGE-L": 0.3060138023744332,
+        "METEOR": 0.13283490178711665,
+        "CIDEr-D": 0.6033731740790818,
+        "SPICE": 0.1788955735226996
+      },
+      "generation_elapsed_sec": 26.28,
+      "scoring_elapsed_sec": 40.848
+    },
+    {
+      "epoch": 8,
+      "checkpoint": "epoch_08.pt",
+      "val_loss": 3.5319922626067757,
+      "scaled_scores": {
+        "BLEU@1": 31.346,
+        "BLEU@2": 17.556,
+        "BLEU@3": 10.5419,
+        "BLEU@4": 6.3918,
+        "ROUGE-L": 30.3532,
+        "METEOR": 12.875,
+        "CIDEr-D": 55.9443,
+        "SPICE": 17.6395
+      },
+      "raw_scores": {
+        "BLEU@1": 0.31346033746845836,
+        "BLEU@2": 0.17556003358018302,
+        "BLEU@3": 0.10541926022371792,
+        "BLEU@4": 0.0639179079827284,
+        "ROUGE-L": 0.3035320497761056,
+        "METEOR": 0.12874993713425484,
+        "CIDEr-D": 0.5594426322693852,
+        "SPICE": 0.1763945742233553
+      },
+      "generation_elapsed_sec": 25.73,
+      "scoring_elapsed_sec": 40.021
+    },
+    {
+      "epoch": 7,
+      "checkpoint": "epoch_07.pt",
+      "val_loss": 3.590390770417183,
+      "scaled_scores": {
+        "BLEU@1": 31.6177,
+        "BLEU@2": 17.4185,
+        "BLEU@3": 10.3175,
+        "BLEU@4": 6.1306,
+        "ROUGE-L": 29.6762,
+        "METEOR": 12.4235,
+        "CIDEr-D": 50.1534,
+        "SPICE": 16.126
+      },
+      "raw_scores": {
+        "BLEU@1": 0.3161767632904289,
+        "BLEU@2": 0.17418506271139728,
+        "BLEU@3": 0.1031749593567185,
+        "BLEU@4": 0.061305886995160305,
+        "ROUGE-L": 0.29676228951932526,
+        "METEOR": 0.1242349516050359,
+        "CIDEr-D": 0.501534025192676,
+        "SPICE": 0.16125950853426066
+      },
+      "generation_elapsed_sec": 26.747,
+      "scoring_elapsed_sec": 40.89
+    },
+    {
+      "epoch": 6,
+      "checkpoint": "epoch_06.pt",
+      "val_loss": 3.653082734179657,
+      "scaled_scores": {
+        "BLEU@1": 30.8087,
+        "BLEU@2": 16.314,
+        "BLEU@3": 9.4118,
+        "BLEU@4": 5.3823,
+        "ROUGE-L": 28.4658,
+        "METEOR": 11.8761,
+        "CIDEr-D": 43.2477,
+        "SPICE": 15.0142
+      },
+      "raw_scores": {
+        "BLEU@1": 0.3080874917499739,
+        "BLEU@2": 0.16314024854680959,
+        "BLEU@3": 0.09411755193183051,
+        "BLEU@4": 0.05382324436027699,
+        "ROUGE-L": 0.2846576163052491,
+        "METEOR": 0.11876057107025609,
+        "CIDEr-D": 0.43247695709220557,
+        "SPICE": 0.15014173021368238
+      },
+      "generation_elapsed_sec": 21.361,
+      "scoring_elapsed_sec": 41.483
+    },
+    {
+      "epoch": 5,
+      "checkpoint": "epoch_05.pt",
+      "val_loss": 3.7620606929462332,
+      "scaled_scores": {
+        "BLEU@1": 31.1229,
+        "BLEU@2": 16.4546,
+        "BLEU@3": 9.3385,
+        "BLEU@4": 5.2879,
+        "ROUGE-L": 28.1367,
+        "METEOR": 11.4318,
+        "CIDEr-D": 37.3483,
+        "SPICE": 14.2411
+      },
+      "raw_scores": {
+        "BLEU@1": 0.3112287727178529,
+        "BLEU@2": 0.16454616634582978,
+        "BLEU@3": 0.09338544509221175,
+        "BLEU@4": 0.05287850750778577,
+        "ROUGE-L": 0.28136717285035695,
+        "METEOR": 0.11431820560975962,
+        "CIDEr-D": 0.3734832616239851,
+        "SPICE": 0.14241059299491524
+      },
+      "generation_elapsed_sec": 23.061,
+      "scoring_elapsed_sec": 42.409
+    },
+    {
+      "epoch": 4,
+      "checkpoint": "epoch_04.pt",
+      "val_loss": 3.9064847877057383,
+      "scaled_scores": {
+        "BLEU@1": 28.7394,
+        "BLEU@2": 14.6292,
+        "BLEU@3": 7.9431,
+        "BLEU@4": 4.1842,
+        "ROUGE-L": 27.0625,
+        "METEOR": 10.7619,
+        "CIDEr-D": 30.9544,
+        "SPICE": 12.8411
+      },
+      "raw_scores": {
+        "BLEU@1": 0.287393754759957,
+        "BLEU@2": 0.14629220740520285,
+        "BLEU@3": 0.07943117502672432,
+        "BLEU@4": 0.041841663830749366,
+        "ROUGE-L": 0.2706251538508647,
+        "METEOR": 0.10761921773241512,
+        "CIDEr-D": 0.3095435241491787,
+        "SPICE": 0.1284108740920318
+      },
+      "generation_elapsed_sec": 22.167,
+      "scoring_elapsed_sec": 40.249
+    },
+    {
+      "epoch": 3,
+      "checkpoint": "epoch_03.pt",
+      "val_loss": 4.158093936753162,
+      "scaled_scores": {
+        "BLEU@1": 28.7084,
+        "BLEU@2": 14.0872,
+        "BLEU@3": 7.2684,
+        "BLEU@4": 3.6401,
+        "ROUGE-L": 26.2384,
+        "METEOR": 10.3011,
+        "CIDEr-D": 25.1111,
+        "SPICE": 11.7553
+      },
+      "raw_scores": {
+        "BLEU@1": 0.2870838339040963,
+        "BLEU@2": 0.1408718703803519,
+        "BLEU@3": 0.072684070347643,
+        "BLEU@4": 0.036401439948339075,
+        "ROUGE-L": 0.2623835128007527,
+        "METEOR": 0.10301112723267086,
+        "CIDEr-D": 0.25111109642467017,
+        "SPICE": 0.11755291741146234
+      },
+      "generation_elapsed_sec": 22.215,
+      "scoring_elapsed_sec": 40.321
+    },
+    {
+      "epoch": 2,
+      "checkpoint": "epoch_02.pt",
+      "val_loss": 4.486061010858282,
+      "scaled_scores": {
+        "BLEU@1": 28.4989,
+        "BLEU@2": 13.5923,
+        "BLEU@3": 6.923,
+        "BLEU@4": 3.5567,
+        "ROUGE-L": 24.6625,
+        "METEOR": 9.5047,
+        "CIDEr-D": 19.2269,
+        "SPICE": 10.0489
+      },
+      "raw_scores": {
+        "BLEU@1": 0.28498924928987673,
+        "BLEU@2": 0.1359228052850525,
+        "BLEU@3": 0.06923038957304763,
+        "BLEU@4": 0.035566641292637494,
+        "ROUGE-L": 0.2466253893895094,
+        "METEOR": 0.09504694214381249,
+        "CIDEr-D": 0.19226949023573173,
+        "SPICE": 0.10048925225734921
+      },
+      "generation_elapsed_sec": 23.214,
+      "scoring_elapsed_sec": 42.833
+    },
+    {
+      "epoch": 1,
+      "checkpoint": "epoch_01.pt",
+      "val_loss": 5.029215511142924,
+      "scaled_scores": {
+        "BLEU@1": 23.0155,
+        "BLEU@2": 10.2587,
+        "BLEU@3": 5.0191,
+        "BLEU@4": 2.194,
+        "ROUGE-L": 20.2697,
+        "METEOR": 7.0271,
+        "CIDEr-D": 9.2738,
+        "SPICE": 7.5045
+      },
+      "raw_scores": {
+        "BLEU@1": 0.23015513983873362,
+        "BLEU@2": 0.10258745174564574,
+        "BLEU@3": 0.05019116101552932,
+        "BLEU@4": 0.021939694240315038,
+        "ROUGE-L": 0.20269688145488474,
+        "METEOR": 0.07027113328291001,
+        "CIDEr-D": 0.0927384106278884,
+        "SPICE": 0.07504532000107221
+      },
+      "generation_elapsed_sec": 28.978,
+      "scoring_elapsed_sec": 57.95
+    }
+  ],
+  "meta": {
+    "torch_version": "2.15.0+cu132",
+    "pycocoevalcap_version": "1.2",
+    "java_version": "openjdk version \"11.0.33.1\" 2026-11-17",
+    "git": {
+      "commit": "4b29c879d970efc83bda04ce3e4b81dee953d0a3",
+      "dirty": true
+    }
+  }
+}

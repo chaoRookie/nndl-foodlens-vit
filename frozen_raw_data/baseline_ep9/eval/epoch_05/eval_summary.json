@@ -1,0 +1,65 @@
+{
+  "split": "val",
+  "strategy": "beam",
+  "beam_size": 3,
+  "length_penalty_alpha": 0.6,
+  "use_cache": true,
+  "val_loss": 3.787617386767324,
+  "primary_metric": "CIDEr-D",
+  "reported_metrics": [
+    "BLEU@4",
+    "METEOR",
+    "CIDEr-D",
+    "SPICE"
+  ],
+  "scale": 100.0,
+  "raw_scores": {
+    "BLEU@1": 0.31159865305476775,
+    "BLEU@2": 0.16530492867406682,
+    "BLEU@3": 0.09392742937486692,
+    "BLEU@4": 0.053907964300555763,
+    "ROUGE-L": 0.2831984369954548,
+    "METEOR": 0.11505507185234609,
+    "CIDEr-D": 0.37633893131690316,
+    "SPICE": 0.1386056814701597
+  },
+  "scaled_scores": {
+    "BLEU@1": 31.1599,
+    "BLEU@2": 16.5305,
+    "BLEU@3": 9.3927,
+    "BLEU@4": 5.3908,
+    "ROUGE-L": 28.3198,
+    "METEOR": 11.5055,
+    "CIDEr-D": 37.6339,
+    "SPICE": 13.8606
+  },
+  "generation_elapsed_sec": 16.748,
+  "scoring_elapsed_sec": 35.539,
+  "num_samples": 1976,
+  "checkpoint_meta": {
+    "kind": "model",
+    "epoch": 5,
+    "global_step": 2745,
+    "train_loss": 3.851292231048667,
+    "val_loss": 3.787617386767324,
+    "primary_metric": null,
+    "metrics": null,
+    "best_score": 3.787617386767324,
+    "best_metric_name": "val_loss",
+    "steps_per_epoch": 549,
+    "total_steps": 4941,
+    "checkpoint_path": "/home/feifei/nndl-foodlens-vit/runs/baseline_ep9/epoch_05.pt"
+  },
+  "meta": {
+    "num_samples": 1976,
+    "use_ptb": true,
+    "elapsed_sec": 35.539,
+    "torch_version": "2.15.0+cu132",
+    "pycocoevalcap_version": "1.2",
+    "java_version": "openjdk version \"11.0.33.1\" 2026-11-17",
+    "git": {
+      "commit": "4b29c879d970efc83bda04ce3e4b81dee953d0a3",
+      "dirty": false
+    }
+  }
+}

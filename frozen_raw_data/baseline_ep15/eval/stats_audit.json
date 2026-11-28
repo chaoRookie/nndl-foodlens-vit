@@ -1,0 +1,58 @@
+{
+  "bootstrap_cider_ep13_vs_ep10": {
+    "mean_diff": 7.367,
+    "ci95_low": 4.528,
+    "ci95_high": 10.351,
+    "significant_95": true
+  },
+  "bootstrap_cider_ep13_vs_ep14": {
+    "mean_diff": 0.575,
+    "ci95_low": -1.862,
+    "ci95_high": 3.199,
+    "significant_95": false
+  },
+  "bootstrap_cider_alpha0.6_vs_alpha1.0": {
+    "mean_diff": 0.33,
+    "ci95_low": -0.852,
+    "ci95_high": 1.553,
+    "significant_95": false
+  },
+  "bootstrap_cider_alpha0.6_vs_alpha0.0": {
+    "mean_diff": 1.243,
+    "ci95_low": 0.359,
+    "ci95_high": 2.073,
+    "significant_95": true
+  },
+  "bootstrap_cider_beam3_vs_greedy": {
+    "mean_diff": 3.664,
+    "ci95_low": 1.092,
+    "ci95_high": 6.25,
+    "significant_95": true
+  },
+  "mean_body_tokens": {
+    "greedy": 17.42,
+    "beam3_alpha0.0": 16.43,
+    "beam3_alpha0.6": 17.31,
+    "beam3_alpha1.0": 18.48
+  },
+  "qualitative_30_summary": {
+    "top": {
+      "count": 10,
+      "mean_cider": 573.11,
+      "mean_spice": 59.8,
+      "adjacent_repeat_count": 0
+    },
+    "random": {
+      "count": 10,
+      "mean_cider": 49.63,
+      "mean_spice": 16.81,
+      "adjacent_repeat_count": 1
+    },
+    "bottom": {
+      "count": 10,
+      "mean_cider": 0.01,
+      "mean_spice": 13.43,
+      "adjacent_repeat_count": 0
+    }
+  }
+}

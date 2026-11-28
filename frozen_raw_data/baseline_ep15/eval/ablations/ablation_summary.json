@@ -1,0 +1,121 @@
+{
+  "champion_checkpoint": "epoch_13.pt",
+  "champion_epoch": 13,
+  "beam3_alpha0.6_default": {
+    "scaled_scores": {
+      "BLEU@1": 35.5977,
+      "BLEU@2": 20.105,
+      "BLEU@3": 12.2407,
+      "BLEU@4": 7.6215,
+      "ROUGE-L": 31.498,
+      "METEOR": 14.6052,
+      "CIDEr-D": 71.0155,
+      "SPICE": 19.0783
+    },
+    "raw_scores": {
+      "BLEU@1": 0.35597690912644864,
+      "BLEU@2": 0.20105045488765783,
+      "BLEU@3": 0.12240721185508267,
+      "BLEU@4": 0.07621494456856508,
+      "ROUGE-L": 0.3149802781445517,
+      "METEOR": 0.1460520669878641,
+      "CIDEr-D": 0.710154992530188,
+      "SPICE": 0.19078328876885653
+    },
+    "generation_elapsed_sec": 28.431
+  },
+  "greedy": {
+    "scaled_scores": {
+      "BLEU@1": 36.1042,
+      "BLEU@2": 20.1315,
+      "BLEU@3": 11.9937,
+      "BLEU@4": 7.2227,
+      "ROUGE-L": 31.5252,
+      "METEOR": 14.44,
+      "CIDEr-D": 67.3519,
+      "SPICE": 18.3044
+    },
+    "raw_scores": {
+      "BLEU@1": 0.36104249560845736,
+      "BLEU@2": 0.2013148847947002,
+      "BLEU@3": 0.11993725073665525,
+      "BLEU@4": 0.07222658799739358,
+      "ROUGE-L": 0.31525243244411666,
+      "METEOR": 0.14439993873949766,
+      "CIDEr-D": 0.6735186980391303,
+      "SPICE": 0.18304383366414573
+    },
+    "generation_elapsed_sec": 22.502,
+    "scoring_elapsed_sec": 42.824
+  },
+  "beam3_alpha0.0": {
+    "scaled_scores": {
+      "BLEU@1": 34.0292,
+      "BLEU@2": 19.1069,
+      "BLEU@3": 11.6015,
+      "BLEU@4": 7.2166,
+      "ROUGE-L": 31.2668,
+      "METEOR": 14.272,
+      "CIDEr-D": 69.7724,
+      "SPICE": 19.0194
+    },
+    "raw_scores": {
+      "BLEU@1": 0.34029206936342943,
+      "BLEU@2": 0.19106949901666162,
+      "BLEU@3": 0.11601503098458309,
+      "BLEU@4": 0.07216571388913795,
+      "ROUGE-L": 0.31266797626691273,
+      "METEOR": 0.14271967741306177,
+      "CIDEr-D": 0.6977242969814338,
+      "SPICE": 0.19019396793256885
+    },
+    "generation_elapsed_sec": 28.415,
+    "scoring_elapsed_sec": 41.397
+  },
+  "beam3_alpha1.0": {
+    "scaled_scores": {
+      "BLEU@1": 37.2214,
+      "BLEU@2": 21.0468,
+      "BLEU@3": 12.7555,
+      "BLEU@4": 7.9151,
+      "ROUGE-L": 31.5338,
+      "METEOR": 14.9216,
+      "CIDEr-D": 70.686,
+      "SPICE": 18.8932
+    },
+    "raw_scores": {
+      "BLEU@1": 0.3722136290635412,
+      "BLEU@2": 0.21046829079405166,
+      "BLEU@3": 0.1275549107602488,
+      "BLEU@4": 0.07915139498967795,
+      "ROUGE-L": 0.3153380862431899,
+      "METEOR": 0.14921569133442866,
+      "CIDEr-D": 0.7068596759407885,
+      "SPICE": 0.18893192439101794
+    },
+    "generation_elapsed_sec": 28.409,
+    "scoring_elapsed_sec": 45.083
+  },
+  "kv_cache_cuda_benchmark": {
+    "device": "NVIDIA GeForce RTX 5090 D v2",
+    "num_images": 128,
+    "batch_size": 32,
+    "strategy": "beam",
+    "beam_size": 3,
+    "cached_sec": 5.963,
+    "uncached_sec": 7.155,
+    "speedup_ratio": 1.2,
+    "exact_caption_matches": 128,
+    "exact_token_matches": 128,
+    "max_score_diff": 1.8358131819162793e-06
+  },
+  "meta": {
+    "torch_version": "2.15.0+cu132",
+    "pycocoevalcap_version": "1.2",
+    "java_version": "openjdk version \"11.0.33.1\" 2026-11-17",
+    "git": {
+      "commit": "4b29c879d970efc83bda04ce3e4b81dee953d0a3",
+      "dirty": true
+    }
+  }
+}

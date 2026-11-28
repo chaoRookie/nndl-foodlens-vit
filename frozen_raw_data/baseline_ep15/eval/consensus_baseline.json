@@ -1,0 +1,35 @@
+{
+  "consensus_caption": "A bowl of thick red tomato soup served in a small white soup bowl and garnished with chopped green onions.",
+  "raw_scores": {
+    "BLEU@1": 0.2592358299595076,
+    "BLEU@2": 0.09049395875862776,
+    "BLEU@3": 0.04084671609215487,
+    "BLEU@4": 0.014192744793932838,
+    "ROUGE-L": 0.19613458581146814,
+    "METEOR": 0.08400373585432618,
+    "CIDEr-D": 0.11411704667788623,
+    "SPICE": 0.044940200398732574
+  },
+  "scaled_scores": {
+    "BLEU@1": 25.9236,
+    "BLEU@2": 9.0494,
+    "BLEU@3": 4.0847,
+    "BLEU@4": 1.4193,
+    "ROUGE-L": 19.6135,
+    "METEOR": 8.4004,
+    "CIDEr-D": 11.4117,
+    "SPICE": 4.494
+  },
+  "meta": {
+    "num_samples": 1976,
+    "use_ptb": true,
+    "elapsed_sec": 50.301,
+    "torch_version": "2.15.0+cu132",
+    "pycocoevalcap_version": "1.2",
+    "java_version": "openjdk version \"11.0.33.1\" 2026-11-17",
+    "git": {
+      "commit": "4b29c879d970efc83bda04ce3e4b81dee953d0a3",
+      "dirty": true
+    }
+  }
+}

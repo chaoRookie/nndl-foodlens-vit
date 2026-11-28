@@ -1,0 +1,118 @@
+Using the latest cached version of the dataset since advancedcv/Food500Cap couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/feifei/.cache/huggingface/datasets/advancedcv___food500_cap/default/0.0.0/1b2e0cb098ef3d58584f80bde015207c5a3d00c7 (last modified on Thu Nov 26 20:22:12 2026).
+/home/feifei/foodlens-env/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+epoch 0/15 val_loss=7.7017 steps_per_epoch=549
+/home/feifei/foodlens-env/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+epoch 1/15 step 100/8235 loss=6.2815 grad_norm=3.607 enc_lr=7.282e-06 dec_lr=7.282e-06
+epoch 1/15 step 200/8235 loss=5.8340 grad_norm=3.419 enc_lr=1.456e-05 dec_lr=1.456e-05
+epoch 1/15 step 300/8235 loss=5.4316 grad_norm=3.333 enc_lr=2.184e-05 dec_lr=2.184e-05
+/home/feifei/foodlens-env/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+epoch 1/15 step 400/8235 loss=5.5401 grad_norm=3.592 enc_lr=2.913e-05 dec_lr=2.913e-05
+epoch 1/15 step 500/8235 loss=5.0714 grad_norm=2.775 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 1/15 train_loss=5.8453 val_loss=5.0292 val_loss_best=5.0292 * 189.1s
+epoch 2/15 step 600/8235 loss=5.2707 grad_norm=5.839 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 2/15 step 700/8235 loss=4.9267 grad_norm=3.191 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 2/15 step 800/8235 loss=4.9607 grad_norm=3.586 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 2/15 step 900/8235 loss=4.7117 grad_norm=3.216 enc_lr=3.000e-05 dec_lr=3.000e-05
+/home/feifei/foodlens-env/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+epoch 2/15 step 1000/8235 loss=4.8260 grad_norm=3.345 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 2/15 train_loss=4.7793 val_loss=4.4861 val_loss_best=4.4861 * 188.3s
+epoch 3/15 step 1100/8235 loss=4.3751 grad_norm=3.637 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 3/15 step 1200/8235 loss=4.6086 grad_norm=3.066 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 3/15 step 1300/8235 loss=4.4602 grad_norm=3.326 enc_lr=3.000e-05 dec_lr=3.000e-05
+/home/feifei/foodlens-env/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+epoch 3/15 step 1400/8235 loss=4.2914 grad_norm=2.982 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 3/15 step 1500/8235 loss=4.3530 grad_norm=3.030 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 3/15 step 1600/8235 loss=4.1415 grad_norm=3.008 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 3/15 train_loss=4.3772 val_loss=4.1581 val_loss_best=4.1581 * 188.6s
+epoch 4/15 step 1700/8235 loss=4.2075 grad_norm=6.238 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 4/15 step 1800/8235 loss=4.2478 grad_norm=3.344 enc_lr=3.000e-05 dec_lr=3.000e-05
+/home/feifei/foodlens-env/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+/home/feifei/foodlens-env/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+epoch 4/15 step 1900/8235 loss=3.8794 grad_norm=3.609 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 4/15 step 2000/8235 loss=3.9424 grad_norm=3.290 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 4/15 step 2100/8235 loss=4.0563 grad_norm=4.234 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 4/15 train_loss=4.0593 val_loss=3.9065 val_loss_best=3.9065 * 188.4s
+epoch 5/15 step 2200/8235 loss=3.8666 grad_norm=4.165 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 5/15 step 2300/8235 loss=3.8053 grad_norm=3.507 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 5/15 step 2400/8235 loss=4.0065 grad_norm=3.987 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 5/15 step 2500/8235 loss=3.9594 grad_norm=3.876 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 5/15 step 2600/8235 loss=3.9452 grad_norm=3.522 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 5/15 step 2700/8235 loss=3.8223 grad_norm=3.612 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 5/15 train_loss=3.8207 val_loss=3.7621 val_loss_best=3.7621 * 187.9s
+epoch 6/15 step 2800/8235 loss=3.6079 grad_norm=3.157 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 6/15 step 2900/8235 loss=3.6375 grad_norm=3.451 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 6/15 step 3000/8235 loss=3.5689 grad_norm=3.633 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 6/15 step 3100/8235 loss=3.5347 grad_norm=5.102 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 6/15 step 3200/8235 loss=3.6111 grad_norm=2.966 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 6/15 train_loss=3.6339 val_loss=3.6531 val_loss_best=3.6531 * 188.6s
+epoch 7/15 step 3300/8235 loss=3.5408 grad_norm=3.067 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 7/15 step 3400/8235 loss=3.4997 grad_norm=3.627 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 7/15 step 3500/8235 loss=3.5767 grad_norm=3.501 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 7/15 step 3600/8235 loss=3.4603 grad_norm=6.143 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 7/15 step 3700/8235 loss=3.3026 grad_norm=3.244 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 7/15 step 3800/8235 loss=3.3234 grad_norm=4.076 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 7/15 train_loss=3.4783 val_loss=3.5904 val_loss_best=3.5904 * 187.5s
+epoch 8/15 step 3900/8235 loss=3.3086 grad_norm=4.294 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 8/15 step 4000/8235 loss=3.3976 grad_norm=3.634 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 8/15 step 4100/8235 loss=3.3567 grad_norm=4.315 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 8/15 step 4200/8235 loss=3.2924 grad_norm=3.213 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 8/15 step 4300/8235 loss=3.2625 grad_norm=3.330 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 8/15 train_loss=3.3346 val_loss=3.5320 val_loss_best=3.5320 * 186.0s
+epoch 9/15 step 4400/8235 loss=3.3061 grad_norm=4.061 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 9/15 step 4500/8235 loss=3.0807 grad_norm=3.919 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 9/15 step 4600/8235 loss=3.2892 grad_norm=3.563 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 9/15 step 4700/8235 loss=3.2304 grad_norm=3.549 enc_lr=3.000e-05 dec_lr=3.000e-05
+/home/feifei/foodlens-env/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+epoch 9/15 step 4800/8235 loss=3.0092 grad_norm=3.466 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 9/15 step 4900/8235 loss=3.1833 grad_norm=3.734 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 9/15 train_loss=3.1951 val_loss=3.5108 val_loss_best=3.5108 * 190.2s
+epoch 10/15 step 5000/8235 loss=3.1634 grad_norm=3.635 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 10/15 step 5100/8235 loss=3.2007 grad_norm=3.483 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 10/15 step 5200/8235 loss=3.1478 grad_norm=3.726 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 10/15 step 5300/8235 loss=3.1405 grad_norm=3.569 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 10/15 step 5400/8235 loss=3.2710 grad_norm=3.581 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 10/15 train_loss=3.0641 val_loss=3.4928 val_loss_best=3.4928 * 518.5s
+epoch 11/15 step 5500/8235 loss=2.9411 grad_norm=3.558 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 11/15 step 5600/8235 loss=2.9945 grad_norm=3.696 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 11/15 step 5700/8235 loss=2.7924 grad_norm=4.667 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 11/15 step 5800/8235 loss=2.9973 grad_norm=3.722 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 11/15 step 5900/8235 loss=2.9010 grad_norm=3.691 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 11/15 step 6000/8235 loss=3.0524 grad_norm=4.030 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 11/15 train_loss=2.9288 val_loss=3.5101 val_loss_best=3.4928 523.5s
+epoch 12/15 step 6100/8235 loss=2.7643 grad_norm=4.244 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 12/15 step 6200/8235 loss=2.7697 grad_norm=4.414 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 12/15 step 6300/8235 loss=2.8887 grad_norm=4.179 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 12/15 step 6400/8235 loss=2.8493 grad_norm=4.337 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 12/15 step 6500/8235 loss=2.7906 grad_norm=4.678 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 12/15 train_loss=2.7977 val_loss=3.5325 val_loss_best=3.4928 292.3s
+epoch 13/15 step 6600/8235 loss=2.7592 grad_norm=3.888 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 13/15 step 6700/8235 loss=2.7903 grad_norm=4.210 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 13/15 step 6800/8235 loss=2.7799 grad_norm=4.292 enc_lr=3.000e-05 dec_lr=3.000e-05
+/home/feifei/foodlens-env/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+epoch 13/15 step 6900/8235 loss=2.6536 grad_norm=4.354 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 13/15 step 7000/8235 loss=2.8448 grad_norm=4.297 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 13/15 step 7100/8235 loss=2.8223 grad_norm=4.385 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 13/15 train_loss=2.6734 val_loss=3.5602 val_loss_best=3.4928 332.9s
+epoch 14/15 step 7200/8235 loss=2.5881 grad_norm=5.546 enc_lr=1.500e-05 dec_lr=1.500e-05
+epoch 14/15 step 7300/8235 loss=2.3639 grad_norm=4.200 enc_lr=1.500e-05 dec_lr=1.500e-05
+epoch 14/15 step 7400/8235 loss=2.4982 grad_norm=4.333 enc_lr=1.500e-05 dec_lr=1.500e-05
+epoch 14/15 step 7500/8235 loss=2.4979 grad_norm=4.366 enc_lr=1.500e-05 dec_lr=1.500e-05
+epoch 14/15 step 7600/8235 loss=2.4217 grad_norm=4.435 enc_lr=1.500e-05 dec_lr=1.500e-05
+epoch 14/15 train_loss=2.5002 val_loss=3.6096 val_loss_best=3.4928 248.1s
+epoch 15/15 step 7700/8235 loss=2.3013 grad_norm=3.766 enc_lr=7.500e-06 dec_lr=7.500e-06
+epoch 15/15 step 7800/8235 loss=2.3309 grad_norm=4.281 enc_lr=7.500e-06 dec_lr=7.500e-06
+epoch 15/15 step 7900/8235 loss=2.2719 grad_norm=4.465 enc_lr=7.500e-06 dec_lr=7.500e-06
+epoch 15/15 step 8000/8235 loss=2.3873 grad_norm=4.153 enc_lr=7.500e-06 dec_lr=7.500e-06
+epoch 15/15 step 8100/8235 loss=2.5216 grad_norm=5.056 enc_lr=7.500e-06 dec_lr=7.500e-06
+epoch 15/15 step 8200/8235 loss=2.3296 grad_norm=4.514 enc_lr=7.500e-06 dec_lr=7.500e-06
+epoch 15/15 train_loss=2.3835 val_loss=3.6498 val_loss_best=3.4928 250.0s

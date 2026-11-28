@@ -1,0 +1,210 @@
+Using the latest cached version of the dataset since advancedcv/Food500Cap couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/feifei/.cache/huggingface/datasets/advancedcv___food500_cap/default/0.0.0/1b2e0cb098ef3d58584f80bde015207c5a3d00c7 (last modified on Thu Nov 26 20:22:12 2026).
+Loaded val_ds=1976 samples in 1.39s
+/home/feifei/foodlens-env/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+PTBTokenizer tokenized 42495 tokens at 735098.39 tokens per second.
+PTBTokenizer tokenized 36492 tokens at 744065.43 tokens per second.
+{'testlen': 34517, 'reflen': 37003, 'guess': [34517, 32541, 30565, 28589], 'correct': [9619, 1834, 425, 70]}'[Errno 101] Network is unrParsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFUsing the latest cached version of the dataset since advancedcv/Food500Cap couldn't be found on the Hugging Face Hub
+Found the latest cached dataset configuration 'default' at /home/feifei/.cache/huggingface/datasets/advancedcv___food500_cap/default/0.0.0/1b2e0cb098ef3d58584f80bde015207c5a3d00c7 (last modified on Thu Nov 26 20:22:12 2026).
+ Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.2 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [0.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [0.3 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.3 sec].
+Threads( StanfordCoreNLP ) [21.715 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [18.989 seconds]
+Warning: Nashorn engine is planned to be removed from a future JDK release
+SPICE evaluation took: 40.65 s
+ep= 1 val_loss=4.9296 B1=25.93 B4= 2.52 ROUGE-L=22.67 METEOR= 7.95 CIDEr-D= 11.09 SPICE= 7.93 (gen=21.4s score=46.0s)
+PTBTokenizer tokenized 42495 tokens at 716809.71 tokens per second.
+PTBTokenizer tokenized 34950 tokens at 616632.80 tokens per second.
+{'testlen': 32975, 'reflen': 37003, 'guess': [32975, 30999, 29023, 27047], 'correct': [10877, 2434, 665, 136]}
+ratio: 0.8911439613004111
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.2 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [0.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [0.3 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.3 sec].
+Threads( StanfordCoreNLP ) [18.277 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [9.655 seconds]
+Warning: Nashorn engine is planned to be removed from a future JDK release
+SPICE evaluation took: 31.21 s
+ep= 2 val_loss=4.4379 B1=29.19 B4= 3.68 ROUGE-L=24.88 METEOR= 9.64 CIDEr-D= 19.84 SPICE=10.48 (gen=17.8s score=36.5s)
+PTBTokenizer tokenized 42495 tokens at 776842.30 tokens per second.
+PTBTokenizer tokenized 31407 tokens at 612103.13 tokens per second.
+{'testlen': 29432, 'reflen': 37003, 'guess': [29432, 27456, 25480, 23504], 'correct': [10824, 2451, 678, 151]}
+ratio: 0.7953949679755481
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.2 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [0.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [0.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.3 sec].
+Threads( StanfordCoreNLP ) [19.682 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [7.672 seconds]
+Warning: Nashorn engine is planned to be removed from a future JDK release
+SPICE evaluation took: 28.77 s
+ep= 3 val_loss=4.1566 B1=28.43 B4= 3.76 ROUGE-L=26.09 METEOR=10.16 CIDEr-D= 24.30 SPICE=11.49 (gen=16.4s score=33.8s)
+PTBTokenizer tokenized 42495 tokens at 757630.99 tokens per second.
+PTBTokenizer tokenized 32424 tokens at 590733.44 tokens per second.
+{'testlen': 30449, 'reflen': 37003, 'guess': [30449, 28473, 26497, 24521], 'correct': [11172, 2811, 820, 199]}
+ratio: 0.8228792260086798
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.2 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [0.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [0.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.3 sec].
+Threads( StanfordCoreNLP ) [18.31 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [10.365 seconds]
+Warning: Nashorn engine is planned to be removed from a future JDK release
+SPICE evaluation took: 29.90 s
+ep= 4 val_loss=3.9349 B1=29.59 B4= 4.43 ROUGE-L=27.09 METEOR=10.80 CIDEr-D= 31.98 SPICE=12.78 (gen=16.9s score=35.0s)
+PTBTokenizer tokenized 42495 tokens at 777553.04 tokens per second.
+PTBTokenizer tokenized 32678 tokens at 638999.70 tokens per second.
+{'testlen': 30703, 'reflen': 37003, 'guess': [30703, 28727, 26751, 24775], 'correct': [11746, 3093, 996, 310]}
+ratio: 0.8297435343080067
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.2 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [0.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [0.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.3 sec].
+Threads( StanfordCoreNLP ) [20.138 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [8.785 seconds]
+Warning: Nashorn engine is planned to be removed from a future JDK release
+SPICE evaluation took: 30.43 s
+ep= 5 val_loss=3.7876 B1=31.16 B4= 5.39 ROUGE-L=28.32 METEOR=11.51 CIDEr-D= 37.63 SPICE=13.86 (gen=16.7s score=35.5s)
+PTBTokenizer tokenized 42495 tokens at 759139.72 tokens per second.
+PTBTokenizer tokenized 30888 tokens at 602419.43 tokens per second.
+{'testlen': 28913, 'reflen': 37003, 'guess': [28913, 26937, 24961, 22985], 'correct': [11712, 3187, 1063, 309]}
+ratio: 0.781369078182829
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.2 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [0.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [0.3 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.3 sec].
+Threads( StanfordCoreNLP ) [19.879 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [7.839 seconds]
+Warning: Nashorn engine is planned to be removed from a future JDK release
+SPICE evaluation took: 29.22 s
+ep= 6 val_loss=3.6596 B1=30.62 B4= 5.47 ROUGE-L=28.81 METEOR=11.92 CIDEr-D= 43.48 SPICE=15.15 (gen=17.0s score=34.4s)
+PTBTokenizer tokenized 42495 tokens at 739903.09 tokens per second.
+PTBTokenizer tokenized 31533 tokens at 621455.68 tokens per second.
+{'testlen': 29558, 'reflen': 37003, 'guess': [29558, 27582, 25606, 23630], 'correct': [12050, 3387, 1134, 361]}
+ratio: 0.7988000972893875
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.2 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [0.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [0.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.3 sec].
+Threads( StanfordCoreNLP ) [17.861 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [10.18 seconds]
+Warning: Nashorn engine is planned to be removed from a future JDK release
+SPICE evaluation took: 29.38 s
+ep= 7 val_loss=3.5987 B1=31.69 B4= 5.93 ROUGE-L=29.50 METEOR=12.34 CIDEr-D= 49.87 SPICE=15.77 (gen=17.3s score=34.4s)
+PTBTokenizer tokenized 42495 tokens at 715287.23 tokens per second.
+PTBTokenizer tokenized 29470 tokens at 559828.13 tokens per second.
+{'testlen': 27495, 'reflen': 37003, 'guess': [27495, 25519, 23543, 21567], 'correct': [12034, 3501, 1243, 443]}
+ratio: 0.7430478609842245
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.2 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [0.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [0.3 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.3 sec].
+Threads( StanfordCoreNLP ) [19.742 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [7.92 seconds]
+Warning: Nashorn engine is planned to be removed from a future JDK release
+SPICE evaluation took: 28.37 s
+ep= 8 val_loss=3.5531 B1=30.97 B4= 6.36 ROUGE-L=30.24 METEOR=12.65 CIDEr-D= 54.53 SPICE=16.90 (gen=16.7s score=33.6s)
+PTBTokenizer tokenized 42495 tokens at 740857.30 tokens per second.
+PTBTokenizer tokenized 31046 tokens at 609691.29 tokens per second.
+{'testlen': 29071, 'reflen': 37003, 'guess': [29071, 27095, 25119, 23143], 'correct': [12483, 3687, 1367, 481]}
+ratio: 0.7856390022430402
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ... 
+done [0.2 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [0.5 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [0.2 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.3 sec].
+Threads( StanfordCoreNLP ) [19.914 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [7.900 seconds]
+Warning: Nashorn engine is planned to be removed from a future JDK release
+SPICE evaluation took: 29.48 s
+ep= 9 val_loss=3.5326 B1=32.69 B4= 6.86 ROUGE-L=30.80 METEOR=13.15 CIDEr-D= 58.17 SPICE=17.33 (gen=17.0s score=34.4s)
+CHAMPION: epoch_09.pt CIDEr-D: 58.1672

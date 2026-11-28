@@ -1,0 +1,76 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/19877 [00:00<?, ? examples/s]Generating train split:   2%|▏         | 300/19877 [00:00<00:08, 2206.28 examples/s]Generating train split:   5%|▍         | 900/19877 [00:00<00:05, 3349.19 examples/s]Generating train split:   7%|▋         | 1300/19877 [00:00<00:06, 2978.81 examples/s]Generating train split:  11%|█         | 2100/19877 [00:00<00:04, 4073.03 examples/s]Generating train split:  15%|█▍        | 2940/19877 [00:00<00:03, 4616.06 examples/s]Generating train split:  18%|█▊        | 3540/19877 [00:00<00:03, 4841.73 examples/s]Generating train split:  22%|██▏       | 4440/19877 [00:00<00:02, 5422.93 examples/s]Generating train split:  26%|██▌       | 5140/19877 [00:01<00:02, 5426.70 examples/s]Generating train split:  29%|██▉       | 5780/19877 [00:01<00:02, 5447.37 examples/s]Generating train split:  32%|███▏      | 6380/19877 [00:01<00:02, 5147.14 examples/s]Generating train split:  36%|███▌      | 7180/19877 [00:01<00:02, 5247.76 examples/s]Generating train split:  40%|████      | 7980/19877 [00:01<00:02, 5892.66 examples/s]Generating train split:  45%|████▍     | 8920/19877 [00:01<00:01, 6432.65 examples/s]Generating train split:  50%|████▉     | 9920/19877 [00:01<00:01, 7187.68 examples/s]Generating train split:  54%|█████▍    | 10820/19877 [00:01<00:01, 7325.29 examples/s]Generating train split:  60%|█████▉    | 11860/19877 [00:02<00:01, 7676.28 examples/s]Generating train split:  66%|██████▌   | 13060/19877 [00:02<00:00, 8066.65 examples/s]Generating train split:  71%|███████   | 14160/19877 [00:02<00:00, 8752.43 examples/s]Generating train split:  76%|███████▋  | 15199/19877 [00:02<00:00, 8950.40 examples/s]Generating train split:  81%|████████▏ | 16199/19877 [00:02<00:00, 8650.36 examples/s]Generating train split:  87%|████████▋ | 17238/19877 [00:02<00:00, 8532.05 examples/s]Generating train split:  93%|█████████▎| 18438/19877 [00:02<00:00, 9386.18 examples/s]Generating train split:  99%|█████████▉| 19738/19877 [00:02<00:00, 9565.93 examples/s]Generating train split: 100%|██████████| 19877/19877 [00:02<00:00, 6817.20 examples/s]
+Generating test split:   0%|          | 0/4938 [00:00<?, ? examples/s]Generating test split:  22%|██▏       | 1100/4938 [00:00<00:00, 10300.03 examples/s]Generating test split:  45%|████▍     | 2200/4938 [00:00<00:00, 10162.74 examples/s]Generating test split:  66%|██████▌   | 3269/4938 [00:00<00:00, 10091.57 examples/s]Generating test split:  91%|█████████ | 4469/4938 [00:00<00:00, 10732.90 examples/s]Generating test split: 100%|██████████| 4938/4938 [00:00<00:00, 10524.39 examples/s]
+epoch 0/9 val_loss=7.7017 steps_per_epoch=549
+/home/feifei/sd-scripts/.venv/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+epoch 1/9 step 100/4941 loss=6.1699 grad_norm=3.382 enc_lr=1.215e-05 dec_lr=1.215e-05
+epoch 1/9 step 200/4941 loss=5.6293 grad_norm=2.717 enc_lr=2.429e-05 dec_lr=2.429e-05
+epoch 1/9 step 300/4941 loss=5.2645 grad_norm=4.698 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 1/9 step 400/4941 loss=5.4017 grad_norm=2.560 enc_lr=3.000e-05 dec_lr=3.000e-05
+/home/feifei/sd-scripts/.venv/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+epoch 1/9 step 500/4941 loss=4.9626 grad_norm=7.622 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 1/9 train_loss=5.6953 val_loss=4.9296 val_loss_best=4.9296 * 188.2s
+epoch 2/9 step 600/4941 loss=5.1491 grad_norm=2.817 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 2/9 step 700/4941 loss=4.8248 grad_norm=2.856 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 2/9 step 800/4941 loss=4.8972 grad_norm=3.277 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 2/9 step 900/4941 loss=4.6401 grad_norm=3.668 enc_lr=3.000e-05 dec_lr=3.000e-05
+/home/feifei/sd-scripts/.venv/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+epoch 2/9 step 1000/4941 loss=4.7710 grad_norm=8.799 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 2/9 train_loss=4.7082 val_loss=4.4379 val_loss_best=4.4379 * 188.7s
+epoch 3/9 step 1100/4941 loss=4.3491 grad_norm=2.815 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 3/9 step 1200/4941 loss=4.5664 grad_norm=3.717 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 3/9 step 1300/4941 loss=4.4035 grad_norm=3.412 enc_lr=3.000e-05 dec_lr=3.000e-05
+/home/feifei/sd-scripts/.venv/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+epoch 3/9 step 1400/4941 loss=4.2558 grad_norm=4.221 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 3/9 step 1500/4941 loss=4.3274 grad_norm=3.097 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 3/9 step 1600/4941 loss=4.1400 grad_norm=3.600 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 3/9 train_loss=4.3438 val_loss=4.1566 val_loss_best=4.1566 * 191.0s
+epoch 4/9 step 1700/4941 loss=4.2001 grad_norm=3.857 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 4/9 step 1800/4941 loss=4.2633 grad_norm=3.743 enc_lr=3.000e-05 dec_lr=3.000e-05
+/home/feifei/sd-scripts/.venv/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+/home/feifei/sd-scripts/.venv/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+epoch 4/9 step 1900/4941 loss=3.8955 grad_norm=3.867 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 4/9 step 2000/4941 loss=3.9582 grad_norm=3.623 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 4/9 step 2100/4941 loss=4.0640 grad_norm=3.973 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 4/9 train_loss=4.0808 val_loss=3.9349 val_loss_best=3.9349 * 191.2s
+epoch 5/9 step 2200/4941 loss=3.9018 grad_norm=7.092 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 5/9 step 2300/4941 loss=3.8398 grad_norm=11.231 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 5/9 step 2400/4941 loss=4.0252 grad_norm=4.101 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 5/9 step 2500/4941 loss=3.9945 grad_norm=5.024 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 5/9 step 2600/4941 loss=3.9801 grad_norm=3.737 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 5/9 step 2700/4941 loss=3.9101 grad_norm=6.193 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 5/9 train_loss=3.8513 val_loss=3.7876 val_loss_best=3.7876 * 189.9s
+epoch 6/9 step 2800/4941 loss=3.6669 grad_norm=3.241 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 6/9 step 2900/4941 loss=3.6742 grad_norm=3.429 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 6/9 step 3000/4941 loss=3.6243 grad_norm=3.309 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 6/9 step 3100/4941 loss=3.5850 grad_norm=3.247 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 6/9 step 3200/4941 loss=3.6348 grad_norm=3.410 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 6/9 train_loss=3.6705 val_loss=3.6596 val_loss_best=3.6596 * 191.3s
+epoch 7/9 step 3300/4941 loss=3.5872 grad_norm=8.829 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 7/9 step 3400/4941 loss=3.5289 grad_norm=3.747 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 7/9 step 3500/4941 loss=3.6021 grad_norm=4.221 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 7/9 step 3600/4941 loss=3.4832 grad_norm=3.422 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 7/9 step 3700/4941 loss=3.3604 grad_norm=3.461 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 7/9 step 3800/4941 loss=3.3511 grad_norm=3.530 enc_lr=3.000e-05 dec_lr=3.000e-05
+epoch 7/9 train_loss=3.5068 val_loss=3.5987 val_loss_best=3.5987 * 190.8s
+epoch 8/9 step 3900/4941 loss=3.3517 grad_norm=4.752 enc_lr=1.500e-05 dec_lr=1.500e-05
+epoch 8/9 step 4000/4941 loss=3.4326 grad_norm=3.313 enc_lr=1.500e-05 dec_lr=1.500e-05
+epoch 8/9 step 4100/4941 loss=3.3497 grad_norm=3.391 enc_lr=1.500e-05 dec_lr=1.500e-05
+epoch 8/9 step 4200/4941 loss=3.3129 grad_norm=5.875 enc_lr=1.500e-05 dec_lr=1.500e-05
+epoch 8/9 step 4300/4941 loss=3.3199 grad_norm=4.066 enc_lr=1.500e-05 dec_lr=1.500e-05
+epoch 8/9 train_loss=3.3487 val_loss=3.5531 val_loss_best=3.5531 * 189.8s
+epoch 9/9 step 4400/4941 loss=3.3678 grad_norm=8.079 enc_lr=7.500e-06 dec_lr=7.500e-06
+epoch 9/9 step 4500/4941 loss=3.1231 grad_norm=3.559 enc_lr=7.500e-06 dec_lr=7.500e-06
+epoch 9/9 step 4600/4941 loss=3.3343 grad_norm=4.978 enc_lr=7.500e-06 dec_lr=7.500e-06
+epoch 9/9 step 4700/4941 loss=3.2542 grad_norm=6.597 enc_lr=7.500e-06 dec_lr=7.500e-06
+/home/feifei/sd-scripts/.venv/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0. 
+  warnings.warn(str(msg))
+epoch 9/9 step 4800/4941 loss=3.0608 grad_norm=4.744 enc_lr=7.500e-06 dec_lr=7.500e-06
+epoch 9/9 step 4900/4941 loss=3.2611 grad_norm=3.747 enc_lr=7.500e-06 dec_lr=7.500e-06
+epoch 9/9 train_loss=3.2526 val_loss=3.5326 val_loss_best=3.5326 * 189.3s

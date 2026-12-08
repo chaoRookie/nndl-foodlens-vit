@@ -107,3 +107,21 @@
   2. 采用保比例 Letterbox（`P1`）并禁用随机裁切；
   3. 在统一评测器中内置按食材数分桶、含 OOV 切片与 34 张边带图切片（`T2-M0-06`），选模与归因不再仅看单一 `val` 汇总分。
 - **验证结果**：已锁定写入 [SPEC_TASK2.md](../SPEC_TASK2.md) 与 [decisions_task2.md](decisions_task2.md)，待 T2-M1 与 T2-M3 落盘验证。
+
+---
+
+## T2-ISSUE-06 · 2026-12-08｜首轮 5090 联测与环境复核发现的三项问题（Seq2Seq 返回键、零方差保护、transformers 版本冲突）
+
+- **最初现象**：
+  1. 在 `win`（WSL Ubuntu-24.04，RTX 5090 D v2）执行 `~/foodlens-env/bin/python -c "import transformers"` 抛出 `ImportError: huggingface-hub>=1.5.0,<2.0 is required for a normal functioning of this module, but found huggingface-hub==2.4.0`。
+  2. 首轮全套 `pytest` 联测中，`tests/test_t2_m2_model.py::test_seq2seq_model_forward_and_predict` 报 `KeyError: 'tokens'`；`tests/test_t2_m4_train.py::test_train_smoke_resume_and_test_seal` 报 `ZeroDivisionError: float division by zero`（位于 `task2/metrics.py:359`）。
+- **排查发现过程**：
+  1. 追查 `foodlens-env` 的 `transformers` 导入路径，发现其经 `.pth` 挂接 `/home/feifei/sd-scripts/.venv` 的旧版 `transformers`，与 `foodlens-env` 内新版 `huggingface-hub==2.4.0` 冲突；同期实查本机已有环境 `~/casmi-env/bin/python`，确认已内置 `torch 2.14.1+cu130`（`cuda=True`）与 `transformers 5.17.0`，可完整导入 `SamModel`、`SamProcessor`、`AutoModelForDepthEstimation`、`AutoImageProcessor`。
+  2. 核对任务一 `decoder.py:341` 的 `make_hypothesis`，确认 `greedy_decode` 返回字典的序列键名为 `"token_ids"` 而非 `"tokens"`。
+  3. 核对 `task2/metrics.py:359`，发现在极小合成训练集上某数值列常量时 `train_std_5[k] == 0.0`，单样本误差排序未加 `std > 0` 保护。
+- **根本原因**：① 跨虚拟环境共享旧版 `transformers` 依赖；② 调用任务一 `greedy_decode` 时键名笔误；③ 评测器逐样本归一化误差漏加零标准差防御。
+- **最终解决**：
+  1. 遵循「复用已有环境、不改坏既有虚拟环境」原则：主训练与评测沿用 `~/foodlens-env/bin/python`（`torch 2.15.0+cu132 + timm 1.0.31 + pycocoevalcap + jdk-11`），离线 SAM + DA2 纯 RGB 特征提取调用 `~/casmi-env/bin/python`（`torch 2.14.1+cu130 + transformers 5.17.0`）。
+  2. 修正 `task2/model.py:321` 读取 `hyp["token_ids"]`。
+  3. 在 `task2/metrics.py:356-361` 过滤 `train_std_5[k] > 0.0` 维度，与汇总指标口径一致。
+- **验证结果**：在 `win` 重新执行 `~/foodlens-env/bin/python -m pytest -v tests/test_t2_*.py`，**15/15 全部通过**（耗时 7.47s）；任务一原有 63 项回归全通过（CPU 模式下 `test_infer_and_main_end_to_end` 通过），任务一根目录 8 个核心模块 `git diff` 为空。

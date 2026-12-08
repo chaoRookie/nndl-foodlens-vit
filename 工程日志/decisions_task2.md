@@ -145,3 +145,16 @@
   4. **解码器、回归头与对照（B2 / B-Seq2Seq）**：复用任务一 4 层 12 头 Pre-LN `TransformerDecoder`（`d_model=768, d_ff=3072, dropout=0.1`）；`ItemWeightHead` 为 `LN(768)→768×256→GELU→Drop(0.1)→1`；`GlobalNutritionHead` 输入 `[v_cls, mean_pool(memory_fused)]`（1536 维）→ `LN(1536)→1536×512→GELU→Drop(0.1)→5`；推理采用贪心解码 + 已生成 ID 屏蔽 + `min_items=1, max_items=16`；组 2 `B-Seq2Seq` 复用同一编解码器与 `vocab_size=512, max_len=224` WordPiece 词表。
   5. **损失与优化**：`SmoothL1Loss(beta=0.25)`、名称交叉熵 `label_smoothing=0.05`、`λ_name=1.0 / λ_item=1.0 / λ_global=2.0`；`AdamW(betas=(0.9, 0.999), wd=0.01)` 分层学习率（编码器 `3e-5`、其余 `3e-4`），10% 线性 Warmup + Cosine 退火至 `1e-6`，`epochs=30`、早停耐心 `8`、梯度裁剪 `1.0`、RTX 5090 原生 `BF16`。
   6. **评测接口**：`predictions.jsonl` 兼容 `prediction_text` 与 `prediction_json`，同时存在时以 `prediction_text` 严格解析为准。
+
+---
+
+## T2-M6-01 · 2026-12-08｜纯按验证集证据冻结最终模型：`A2_da2_b2/best_mse.pt`（ViT-B/16 + B2 混合双头 + F2 Depth-Anything-V2 门控残差）
+
+- **为什么**：
+  - **遇到的问题**：全部 7 组受控消融（`A0`, `A1`, `A2`, `A3`, `B-Seq2Seq`, `A0-task1-init`, `A0-keep-outliers`）均已在 RTX 5090 D v2 训练完毕并完成 `val`（414 条）双存档（`best_f1` / `best_mse`）全口径评测，需要严格在未触碰官方 `test` 的前提下锁定唯一冻结模型执行 T2-M6 终冻交卷。
+  - **候选对比（均基于 `val` 414 条实测）**：
+    - ① **`A0` 纯 RGB（`best_mse`, ep25）**：`micro-F1 0.4037 / Norm MSE 0.3106 / Raw MSE 3,470.23 / 分项 MAE 33.76 g`。
+    - ② **`A2` + DA2 深度（`best_mse`, ep24）**：`micro-F1 0.3981 / sample-F1 0.4943 / Norm MSE 0.2889（全组最低，-7.0%） / Raw MSE 3,236.60（全组最低） / 分项 MAE 30.88 g（-2.88 g） / total_weight_g MAE 45.4 g（偏差 +0.8 g） / in_vocab Norm MSE 0.2440 / 1–3 食材桶 Norm MSE 0.1537 / BLEU@4 30.46 / ROUGE-L 63.24 / METEOR 40.69`；且测试期仅需 DA2 单路几何提取（全量 3,258 图 104.58s ≈ 32 ms/图）。
+    - ③ **`A3` + SAM + DA2（`best_mse`, ep18）**：`micro-F1 0.4065 / Norm MSE 0.3048 / Raw MSE 3,272.29 / 分项 MAE 31.86 g`，在 `Norm MSE`、总重 MAE（50.9 g vs 45.4 g）与推理成本（SAM+DA2 共 468.13s，为 DA2 单路的 4.5 倍）均弱于 `A2`。
+    - ④ **`A0-task1-init` 迁移（`best_f1`, ep24）**：`sample-F1 0.5168 / CIDEr-D 34.52` 最高，但 `Norm MSE 0.3312` 显著劣于 `A2`（`0.2889`）。
+- **最后决定选谁**：纯按 `val` 综合表现与推理效率冻结 **`A2_da2_b2/best_mse.pt`** 执行唯一一次官方 `test`（506 条）解封评测。官方 `test` 实测结果：`Valid JSON 100% / Schema 100% / micro-F1 0.5297 / sample-F1 0.6419 / Norm MSE 0.2451 / Raw MSE 2,805.77 / 分项克重 MAE 26.82 g / total_weight_g MAE 36.76 g / total_calories_kcal MAE 63.23 kcal / BLEU@4 34.38 / ROUGE-L 66.53 / METEOR 43.02 / CIDEr-D 52.00`；剔除 6 条跨划分高相似样本后的敏感性对照（n=500）为 `micro-F1 0.5281 / Norm MSE 0.2469`，无泄漏虚高。

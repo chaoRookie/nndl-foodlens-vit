@@ -1,0 +1,650 @@
+[
+  {
+    "epoch": 1,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\":\":\",\",\",\":\":\",\":\":\",\":\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\":\":\",\",\":\":\",\",\",\",\",\",\":\",\",\",\",\",\":\",\",\",\":\":\",\",\",\":\",\",\",\",\",\":99\",\",\",\",\",\",\":\":\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\",\"",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 2,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"chicken\",\"weight_g\":11.0},\"name\":\",\"weight_g\":\":11.0},\"weight_g\"name\":\":\",\",\"weight_g\":6.0},{\"name\":\",\",\"weight_g\":6.0}],\"total_weight_g\":\"total_calories_kcal\":5,\":5.7,\":5.7,\":5.3,\"carbohydrate_g\":5.7,\":5.7}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 3,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"cheese pizza\",\"weight_g\":107.0},{\"name\":\"cheese pizza\",\"weight_g\":97.0},{\"name\":\"carrot\",\"weight_g\":8.0},{\"name\":\"carrot\",\"weight_g\":8.1}],\"total_weight_g\":\",\"total_calories_kcal\":75.8,\"protein_g\":7.9,\"fat_g\":5.6,\"carbohydrate_g\":7.6}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 4,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"cherry tomatoes\",\"weight_g\":109.0},{\"name\":\"cherry tomatoes\",\"weight_g\":69.0},{\"name\":\"cherry tomatoes\",\"weight_g\":57.0}],\"total_weight_g\":57.0,\"total_calories_kcal\":59.2,\"protein_g\":1.7,\"fat_g\":5.7,\"carbohydrate_g\":5.2}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 5,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"strawberries\",\"weight_g\":80.0}],\"total_weight_g\":110.0,\"total_calories_kcal\":115.8,\"protein_g\":1.8,\"fat_g\":1.8,\"carbohydrate_g\":19.8}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 6,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":80.0}],\"total_weight_g\":89.0,\"total_calories_kcal\":88.3,\"protein_g\":1.8,\"fat_g\":0.2,\"carbohydrate_g\":5.2}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 7,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":113.0}],\"total_weight_g\":113.0,\"total_calories_kcal\":79.3,\"protein_g\":1.5,\"fat_g\":0.2,\"carbohydrate_g\":16.5}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 8,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":80.0}],\"total_weight_g\":89.0,\"total_calories_kcal\":16.0,\"protein_g\":0.4,\"fat_g\":0.2,\"carbohydrate_g\":7.3}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 9,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":96.0}],\"total_weight_g\":99.0,\"total_calories_kcal\":25.5,\"protein_g\":0.4,\"fat_g\":0.2,\"carbohydrate_g\":7.2}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 10,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":99.0}],\"total_weight_g\":99.0,\"total_calories_kcal\":26.8,\"protein_g\":0.9,\"fat_g\":0.2,\"carbohydrate_g\":5.6}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 11,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":89.0}],\"total_weight_g\":89.0,\"total_calories_kcal\":22.8,\"protein_g\":0.9,\"fat_g\":0.2,\"carbohydrate_g\":6.5}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 12,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":99.0}],\"total_weight_g\":99.0,\"total_calories_kcal\":31.8,\"protein_g\":0.8,\"fat_g\":0.2,\"carbohydrate_g\":7.3}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 13,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":81.0}],\"total_weight_g\":81.0,\"total_calories_kcal\":31.8,\"protein_g\":0.6,\"fat_g\":0.2,\"carbohydrate_g\":7.4}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 14,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"cantaloupe\",\"weight_g\":93.0}],\"total_weight_g\":93.0,\"total_calories_kcal\":38.8,\"protein_g\":0.8,\"fat_g\":0.2,\"carbohydrate_g\":7.4}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 15,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":80.0}],\"total_weight_g\":80.0,\"total_calories_kcal\":24.8,\"protein_g\":0.6,\"fat_g\":0.2,\"carbohydrate_g\":6.2}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 16,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":81.0}],\"total_weight_g\":81.0,\"total_calories_kcal\":24.3,\"protein_g\":0.6,\"fat_g\":0.2,\"carbohydrate_g\":6.3}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 17,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":86.0}],\"total_weight_g\":86.0,\"total_calories_kcal\":24.3,\"protein_g\":0.6,\"fat_g\":0.2,\"carbohydrate_g\":6.2}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 18,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":81.0}],\"total_weight_g\":81.0,\"total_calories_kcal\":24.3,\"protein_g\":0.5,\"fat_g\":0.2,\"carbohydrate_g\":6.3}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 19,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":81.0}],\"total_weight_g\":81.0,\"total_calories_kcal\":24.3,\"protein_g\":0.5,\"fat_g\":0.2,\"carbohydrate_g\":6.3}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 20,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":81.0}],\"total_weight_g\":81.0,\"total_calories_kcal\":24.5,\"protein_g\":0.6,\"fat_g\":0.2,\"carbohydrate_g\":6.3}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 21,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":81.0}],\"total_weight_g\":81.0,\"total_calories_kcal\":24.3,\"protein_g\":0.8,\"fat_g\":0.2,\"carbohydrate_g\":6.3}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 22,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":81.0}],\"total_weight_g\":81.0,\"total_calories_kcal\":24.3,\"protein_g\":0.8,\"fat_g\":0.2,\"carbohydrate_g\":6.3}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 23,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":81.0}],\"total_weight_g\":81.0,\"total_calories_kcal\":24.3,\"protein_g\":0.5,\"fat_g\":0.2,\"carbohydrate_g\":6.3}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 24,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":81.0}],\"total_weight_g\":81.0,\"total_calories_kcal\":24.3,\"protein_g\":0.6,\"fat_g\":0.2,\"carbohydrate_g\":6.3}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 25,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":81.0}],\"total_weight_g\":81.0,\"total_calories_kcal\":24.3,\"protein_g\":0.6,\"fat_g\":0.2,\"carbohydrate_g\":6.3}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 26,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":81.0}],\"total_weight_g\":81.0,\"total_calories_kcal\":24.3,\"protein_g\":0.6,\"fat_g\":0.2,\"carbohydrate_g\":6.3}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  },
+  {
+    "epoch": 27,
+    "dish_id": "dish_1561567053",
+    "gt": {
+      "items": [
+        {
+          "name": "watermelon",
+          "weight_g": 87.0
+        }
+      ],
+      "total_weight_g": 87.0,
+      "total_calories_kcal": 26.1,
+      "protein_g": 0.5,
+      "fat_g": 0.2,
+      "carbohydrate_g": 6.6
+    },
+    "pred_text": "{\"items\":[{\"name\":\"watermelon\",\"weight_g\":81.0}],\"total_weight_g\":81.0,\"total_calories_kcal\":24.3,\"protein_g\":0.6,\"fat_g\":0.2,\"carbohydrate_g\":6.3}",
+    "pred_json": null,
+    "numeric_errors": null,
+    "gate_stats": {
+      "spatial_gate_abs_mean": 0.0,
+      "global_gate_abs_mean": 0.0
+    }
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "sam_model_id": "facebook/sam-vit-base",
+  "da2_model_id": "depth-anything/Depth-Anything-V2-Small-hf",
+  "grid_n": 8,
+  "active_hw": [
+    288,
+    384
+  ],
+  "num_records": 3258,
+  "da2_sec": 104.58,
+  "sam_sec": 363.55
+}

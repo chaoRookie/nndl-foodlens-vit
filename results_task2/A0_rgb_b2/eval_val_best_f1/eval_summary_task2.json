@@ -1,0 +1,118 @@
+{
+  "split": "val",
+  "primary_valid_only": {
+    "n_total": 414,
+    "n_json_valid": 414,
+    "n_schema_valid": 414,
+    "n_evaluated": 414,
+    "valid_json_rate": 1.0,
+    "schema_complete_rate": 1.0,
+    "micro_f1": 0.41638642616936716,
+    "micro_precision": 0.45582329317269077,
+    "micro_recall": 0.3832301631963984,
+    "sample_avg_f1": 0.5035460117276432,
+    "raw_mean_mse": 4409.123531400966,
+    "normalized_mean_mse": 0.3391183950627274,
+    "per_field": {
+      "total_weight_g": {
+        "mse": 6601.91925120773,
+        "mae": 52.45821256038648,
+        "rmse": 81.25219536238839,
+        "normalized_mse": 0.28206473317971836,
+        "mean_signed_error": -15.688164251207729
+      },
+      "total_calories_kcal": {
+        "mse": 15146.561714975847,
+        "mae": 85.80700483091788,
+        "rmse": 123.07136838020388,
+        "normalized_mse": 0.3447153759702802,
+        "mean_signed_error": -37.64082125603865
+      },
+      "protein_g": {
+        "mse": 130.03369565217392,
+        "mae": 7.142270531400965,
+        "rmse": 11.403231807350664,
+        "normalized_mse": 0.3205017233826864,
+        "mean_signed_error": -3.452898550724638
+      },
+      "fat_g": {
+        "mse": 56.89227053140097,
+        "mae": 5.084057971014493,
+        "rmse": 7.542696502670711,
+        "normalized_mse": 0.31105478241209866,
+        "mean_signed_error": -0.39371980676328494
+      },
+      "carbohydrate_g": {
+        "mse": 110.21072463768114,
+        "mae": 6.894202898550724,
+        "rmse": 10.49812957805728,
+        "normalized_mse": 0.4372553603688536,
+        "mean_signed_error": 0.3391304347826085
+      }
+    },
+    "matched_item_count": 681,
+    "matched_item_weight_mse": 2463.030543318649,
+    "matched_item_weight_mae": 34.648164464023495,
+    "text_metrics": {
+      "BLEU@4": 30.2578,
+      "ROUGE-L": 62.7915,
+      "METEOR": 39.9924,
+      "CIDEr-D": 32.946
+    }
+  },
+  "penalized_full_set": {
+    "n_total": 414,
+    "n_json_valid": 414,
+    "n_schema_valid": 414,
+    "n_evaluated": 414,
+    "valid_json_rate": 1.0,
+    "schema_complete_rate": 1.0,
+    "micro_f1": 0.41638642616936716,
+    "micro_precision": 0.45582329317269077,
+    "micro_recall": 0.3832301631963984,
+    "sample_avg_f1": 0.5035460117276432,
+    "raw_mean_mse": 4409.123531400966,
+    "normalized_mean_mse": 0.3391183950627274,
+    "per_field": {
+      "total_weight_g": {
+        "mse": 6601.91925120773,
+        "mae": 52.45821256038648,
+        "rmse": 81.25219536238839,
+        "normalized_mse": 0.28206473317971836,
+        "mean_signed_error": -15.688164251207729
+      },
+      "total_calories_kcal": {
+        "mse": 15146.561714975847,
+        "mae": 85.80700483091788,
+        "rmse": 123.07136838020388,
+        "normalized_mse": 0.3447153759702802,
+        "mean_signed_error": -37.64082125603865
+      },
+      "protein_g": {
+        "mse": 130.03369565217392,
+        "mae": 7.142270531400965,
+        "rmse": 11.403231807350664,
+        "normalized_mse": 0.3205017233826864,
+        "mean_signed_error": -3.452898550724638
+      },
+      "fat_g": {
+        "mse": 56.89227053140097,
+        "mae": 5.084057971014493,
+        "rmse": 7.542696502670711,
+        "normalized_mse": 0.31105478241209866,
+        "mean_signed_error": -0.39371980676328494
+      },
+      "carbohydrate_g": {
+        "mse": 110.21072463768114,
+        "mae": 6.894202898550724,
+        "rmse": 10.49812957805728,
+        "normalized_mse": 0.4372553603688536,
+        "mean_signed_error": 0.3391304347826085
+      }
+    },
+    "matched_item_count": 681,
+    "matched_item_weight_mse": 2463.030543318649,
+    "matched_item_weight_mae": 34.648164464023495,
+    "text_metrics": null
+  }
+}

@@ -1,0 +1,433 @@
+{
+  "best_5": [
+    {
+      "dish_id": "dish_1557936645",
+      "schema_valid": true,
+      "sample_f1": 1.0,
+      "normalized_mse": 4.9777514226729606e-05,
+      "gt": {
+        "items": [
+          {
+            "name": "strawberries",
+            "weight_g": 36.0
+          }
+        ],
+        "total_weight_g": 36.0,
+        "total_calories_kcal": 11.9,
+        "protein_g": 0.3,
+        "fat_g": 0.1,
+        "carbohydrate_g": 2.9
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "strawberries",
+            "weight_g": 41.6
+          }
+        ],
+        "total_weight_g": 35.3,
+        "total_calories_kcal": 10.5,
+        "protein_g": 0.2,
+        "fat_g": 0.1,
+        "carbohydrate_g": 2.7
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"strawberries\",\"weight_g\":41.6}],\"total_weight_g\":35.3,\"total_calories_kcal\":10.5,\"protein_g\":0.2,\"fat_g\":0.1,\"carbohydrate_g\":2.7}"
+    },
+    {
+      "dish_id": "dish_1559157777",
+      "schema_valid": true,
+      "sample_f1": 1.0,
+      "normalized_mse": 0.00014627508161202475,
+      "gt": {
+        "items": [
+          {
+            "name": "spinach (raw)",
+            "weight_g": 11.0
+          }
+        ],
+        "total_weight_g": 11.0,
+        "total_calories_kcal": 2.5,
+        "protein_g": 0.3,
+        "fat_g": 0.0,
+        "carbohydrate_g": 0.4
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "spinach (raw)",
+            "weight_g": 14.5
+          }
+        ],
+        "total_weight_g": 11.8,
+        "total_calories_kcal": 3.3,
+        "protein_g": 0.3,
+        "fat_g": 0.1,
+        "carbohydrate_g": 0.8
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"spinach (raw)\",\"weight_g\":14.5}],\"total_weight_g\":11.8,\"total_calories_kcal\":3.3,\"protein_g\":0.3,\"fat_g\":0.1,\"carbohydrate_g\":0.8}"
+    },
+    {
+      "dish_id": "dish_1558461431",
+      "schema_valid": true,
+      "sample_f1": 1.0,
+      "normalized_mse": 0.00027440839710454995,
+      "gt": {
+        "items": [
+          {
+            "name": "spinach (raw)",
+            "weight_g": 5.0
+          }
+        ],
+        "total_weight_g": 5.0,
+        "total_calories_kcal": 1.2,
+        "protein_g": 0.1,
+        "fat_g": 0.0,
+        "carbohydrate_g": 0.2
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "spinach (raw)",
+            "weight_g": 11.6
+          }
+        ],
+        "total_weight_g": 9.5,
+        "total_calories_kcal": 2.7,
+        "protein_g": 0.3,
+        "fat_g": 0.0,
+        "carbohydrate_g": 0.5
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"spinach (raw)\",\"weight_g\":11.6}],\"total_weight_g\":9.5,\"total_calories_kcal\":2.7,\"protein_g\":0.3,\"fat_g\":0.0,\"carbohydrate_g\":0.5}"
+    },
+    {
+      "dish_id": "dish_1558641287",
+      "schema_valid": true,
+      "sample_f1": 1.0,
+      "normalized_mse": 0.0002766244308216342,
+      "gt": {
+        "items": [
+          {
+            "name": "cherry tomatoes",
+            "weight_g": 64.0
+          }
+        ],
+        "total_weight_g": 64.0,
+        "total_calories_kcal": 11.5,
+        "protein_g": 0.6,
+        "fat_g": 0.1,
+        "carbohydrate_g": 2.5
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "cherry tomatoes",
+            "weight_g": 72.5
+          }
+        ],
+        "total_weight_g": 69.1,
+        "total_calories_kcal": 12.3,
+        "protein_g": 0.8,
+        "fat_g": 0.1,
+        "carbohydrate_g": 2.7
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"cherry tomatoes\",\"weight_g\":72.5}],\"total_weight_g\":69.1,\"total_calories_kcal\":12.3,\"protein_g\":0.8,\"fat_g\":0.1,\"carbohydrate_g\":2.7}"
+    },
+    {
+      "dish_id": "dish_1559233570",
+      "schema_valid": true,
+      "sample_f1": 0.0,
+      "normalized_mse": 0.000312096872372501,
+      "gt": {
+        "items": [
+          {
+            "name": "strawberries",
+            "weight_g": 51.0
+          }
+        ],
+        "total_weight_g": 51.0,
+        "total_calories_kcal": 16.8,
+        "protein_g": 0.4,
+        "fat_g": 0.2,
+        "carbohydrate_g": 4.1
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "berries",
+            "weight_g": 63.0
+          }
+        ],
+        "total_weight_g": 53.7,
+        "total_calories_kcal": 15.5,
+        "protein_g": 0.4,
+        "fat_g": 0.0,
+        "carbohydrate_g": 4.6
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"berries\",\"weight_g\":63.0}],\"total_weight_g\":53.7,\"total_calories_kcal\":15.5,\"protein_g\":0.4,\"fat_g\":0.0,\"carbohydrate_g\":4.6}"
+    }
+  ],
+  "worst_5": [
+    {
+      "dish_id": "dish_1565811139",
+      "schema_valid": true,
+      "sample_f1": 0.8888888888888888,
+      "normalized_mse": 7.982743492395758,
+      "gt": {
+        "items": [
+          {
+            "name": "chicken",
+            "weight_g": 205.0
+          },
+          {
+            "name": "broccoli",
+            "weight_g": 52.0
+          },
+          {
+            "name": "carrot",
+            "weight_g": 47.0
+          },
+          {
+            "name": "goat cheese",
+            "weight_g": 47.0
+          },
+          {
+            "name": "spinach (raw)",
+            "weight_g": 20.0
+          }
+        ],
+        "total_weight_g": 416.0,
+        "total_calories_kcal": 902.2,
+        "protein_g": 74.7,
+        "fat_g": 62.6,
+        "carbohydrate_g": 9.1
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "chicken",
+            "weight_g": 105.0
+          },
+          {
+            "name": "broccoli",
+            "weight_g": 72.6
+          },
+          {
+            "name": "carrot",
+            "weight_g": 60.6
+          },
+          {
+            "name": "spinach (raw)",
+            "weight_g": 38.8
+          }
+        ],
+        "total_weight_g": 319.6,
+        "total_calories_kcal": 191.4,
+        "protein_g": 14.7,
+        "fat_g": 4.3,
+        "carbohydrate_g": 21.0
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"chicken\",\"weight_g\":105.0},{\"name\":\"broccoli\",\"weight_g\":72.6},{\"name\":\"carrot\",\"weight_g\":60.6},{\"name\":\"spinach (raw)\",\"weight_g\":38.8}],\"total_weight_g\":319.6,\"total_calories_kcal\":191.4,\"protein_g\":14.7,\"fat_g\":4.3,\"carbohydrate_g\":21.0}"
+    },
+    {
+      "dish_id": "dish_1558375886",
+      "schema_valid": true,
+      "sample_f1": 1.0,
+      "normalized_mse": 3.8130495268563664,
+      "gt": {
+        "items": [
+          {
+            "name": "almonds",
+            "weight_g": 119.0
+          },
+          {
+            "name": "sausage",
+            "weight_g": 92.0
+          },
+          {
+            "name": "grapes",
+            "weight_g": 66.0
+          }
+        ],
+        "total_weight_g": 277.0,
+        "total_calories_kcal": 1050.5,
+        "protein_g": 44.9,
+        "fat_g": 84.2,
+        "carbohydrate_g": 42.8
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "sausage",
+            "weight_g": 104.4
+          },
+          {
+            "name": "grapes",
+            "weight_g": 65.8
+          },
+          {
+            "name": "almonds",
+            "weight_g": 53.8
+          }
+        ],
+        "total_weight_g": 204.1,
+        "total_calories_kcal": 486.5,
+        "protein_g": 25.5,
+        "fat_g": 41.2,
+        "carbohydrate_g": 30.9
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"sausage\",\"weight_g\":104.4},{\"name\":\"grapes\",\"weight_g\":65.8},{\"name\":\"almonds\",\"weight_g\":53.8}],\"total_weight_g\":204.1,\"total_calories_kcal\":486.5,\"protein_g\":25.5,\"fat_g\":41.2,\"carbohydrate_g\":30.9}"
+    },
+    {
+      "dish_id": "dish_1565811091",
+      "schema_valid": true,
+      "sample_f1": 0.8888888888888888,
+      "normalized_mse": 2.910889058787091,
+      "gt": {
+        "items": [
+          {
+            "name": "chicken",
+            "weight_g": 205.0
+          },
+          {
+            "name": "broccoli",
+            "weight_g": 52.0
+          },
+          {
+            "name": "carrot",
+            "weight_g": 47.0
+          },
+          {
+            "name": "goat cheese",
+            "weight_g": 47.0
+          },
+          {
+            "name": "spinach (raw)",
+            "weight_g": 20.0
+          }
+        ],
+        "total_weight_g": 371.0,
+        "total_calories_kcal": 504.4,
+        "protein_g": 74.7,
+        "fat_g": 17.6,
+        "carbohydrate_g": 9.1
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "chicken",
+            "weight_g": 101.8
+          },
+          {
+            "name": "broccoli",
+            "weight_g": 69.5
+          },
+          {
+            "name": "carrot",
+            "weight_g": 61.3
+          },
+          {
+            "name": "spinach (raw)",
+            "weight_g": 36.1
+          }
+        ],
+        "total_weight_g": 267.7,
+        "total_calories_kcal": 145.4,
+        "protein_g": 12.2,
+        "fat_g": 2.6,
+        "carbohydrate_g": 17.9
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"chicken\",\"weight_g\":101.8},{\"name\":\"broccoli\",\"weight_g\":69.5},{\"name\":\"carrot\",\"weight_g\":61.3},{\"name\":\"spinach (raw)\",\"weight_g\":36.1}],\"total_weight_g\":267.7,\"total_calories_kcal\":145.4,\"protein_g\":12.2,\"fat_g\":2.6,\"carbohydrate_g\":17.9}"
+    },
+    {
+      "dish_id": "dish_1563389626",
+      "schema_valid": true,
+      "sample_f1": 0.4,
+      "normalized_mse": 2.7912056394582234,
+      "gt": {
+        "items": [
+          {
+            "name": "grilled chicken",
+            "weight_g": 194.0
+          },
+          {
+            "name": "carrot",
+            "weight_g": 94.6
+          },
+          {
+            "name": "cherry tomatoes",
+            "weight_g": 70.0
+          }
+        ],
+        "total_weight_g": 360.0,
+        "total_calories_kcal": 498.6,
+        "protein_g": 45.3,
+        "fat_g": 30.2,
+        "carbohydrate_g": 12.4
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "carrot",
+            "weight_g": 76.0
+          },
+          {
+            "name": "olives",
+            "weight_g": 43.7
+          }
+        ],
+        "total_weight_g": 140.8,
+        "total_calories_kcal": 87.3,
+        "protein_g": 2.6,
+        "fat_g": 4.7,
+        "carbohydrate_g": 11.4
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"carrot\",\"weight_g\":76.0},{\"name\":\"olives\",\"weight_g\":43.7}],\"total_weight_g\":140.8,\"total_calories_kcal\":87.3,\"protein_g\":2.6,\"fat_g\":4.7,\"carbohydrate_g\":11.4}"
+    },
+    {
+      "dish_id": "dish_1566501594",
+      "schema_valid": true,
+      "sample_f1": 0.0,
+      "normalized_mse": 2.743863500746516,
+      "gt": {
+        "items": [
+          {
+            "name": "brownies",
+            "weight_g": 109.0
+          }
+        ],
+        "total_weight_g": 109.0,
+        "total_calories_kcal": 508.0,
+        "protein_g": 6.8,
+        "fat_g": 31.4,
+        "carbohydrate_g": 54.3
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "tuna",
+            "weight_g": 209.6
+          },
+          {
+            "name": "carrot",
+            "weight_g": 89.6
+          },
+          {
+            "name": "cherry tomatoes",
+            "weight_g": 70.4
+          },
+          {
+            "name": "olives",
+            "weight_g": 36.0
+          }
+        ],
+        "total_weight_g": 422.2,
+        "total_calories_kcal": 401.7,
+        "protein_g": 47.1,
+        "fat_g": 8.5,
+        "carbohydrate_g": 29.7
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"tuna\",\"weight_g\":209.6},{\"name\":\"carrot\",\"weight_g\":89.6},{\"name\":\"cherry tomatoes\",\"weight_g\":70.4},{\"name\":\"olives\",\"weight_g\":36.0}],\"total_weight_g\":422.2,\"total_calories_kcal\":401.7,\"protein_g\":47.1,\"fat_g\":8.5,\"carbohydrate_g\":29.7}"
+    }
+  ],
+  "invalid_examples": []
+}

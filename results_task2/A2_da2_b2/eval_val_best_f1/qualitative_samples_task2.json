@@ -1,0 +1,549 @@
+{
+  "best_5": [
+    {
+      "dish_id": "dish_1565987015",
+      "schema_valid": true,
+      "sample_f1": 1.0,
+      "normalized_mse": 0.0010739608225328857,
+      "gt": {
+        "items": [
+          {
+            "name": "spinach (raw)",
+            "weight_g": 64.0
+          }
+        ],
+        "total_weight_g": 64.0,
+        "total_calories_kcal": 14.7,
+        "protein_g": 1.9,
+        "fat_g": 0.3,
+        "carbohydrate_g": 2.3
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "spinach (raw)",
+            "weight_g": 65.9
+          }
+        ],
+        "total_weight_g": 54.9,
+        "total_calories_kcal": 16.8,
+        "protein_g": 1.6,
+        "fat_g": 0.7,
+        "carbohydrate_g": 2.7
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"spinach (raw)\",\"weight_g\":65.9}],\"total_weight_g\":54.9,\"total_calories_kcal\":16.8,\"protein_g\":1.6,\"fat_g\":0.7,\"carbohydrate_g\":2.7}"
+    },
+    {
+      "dish_id": "dish_1560874548",
+      "schema_valid": true,
+      "sample_f1": 1.0,
+      "normalized_mse": 0.0011259446899415688,
+      "gt": {
+        "items": [
+          {
+            "name": "berries",
+            "weight_g": 72.0
+          }
+        ],
+        "total_weight_g": 72.0,
+        "total_calories_kcal": 41.0,
+        "protein_g": 0.5,
+        "fat_g": 0.2,
+        "carbohydrate_g": 10.1
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "berries",
+            "weight_g": 114.7
+          }
+        ],
+        "total_weight_g": 66.9,
+        "total_calories_kcal": 33.5,
+        "protein_g": 0.6,
+        "fat_g": 0.2,
+        "carbohydrate_g": 11.0
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"berries\",\"weight_g\":114.7}],\"total_weight_g\":66.9,\"total_calories_kcal\":33.5,\"protein_g\":0.6,\"fat_g\":0.2,\"carbohydrate_g\":11.0}"
+    },
+    {
+      "dish_id": "dish_1562777000",
+      "schema_valid": true,
+      "sample_f1": 1.0,
+      "normalized_mse": 0.001825466051759688,
+      "gt": {
+        "items": [
+          {
+            "name": "scrambled eggs",
+            "weight_g": 132.0
+          }
+        ],
+        "total_weight_g": 132.0,
+        "total_calories_kcal": 195.4,
+        "protein_g": 13.2,
+        "fat_g": 14.5,
+        "carbohydrate_g": 2.1
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "scrambled eggs",
+            "weight_g": 169.7
+          }
+        ],
+        "total_weight_g": 134.7,
+        "total_calories_kcal": 193.2,
+        "protein_g": 13.1,
+        "fat_g": 13.5,
+        "carbohydrate_g": 3.0
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"scrambled eggs\",\"weight_g\":169.7}],\"total_weight_g\":134.7,\"total_calories_kcal\":193.2,\"protein_g\":13.1,\"fat_g\":13.5,\"carbohydrate_g\":3.0}"
+    },
+    {
+      "dish_id": "dish_1563900120",
+      "schema_valid": true,
+      "sample_f1": 1.0,
+      "normalized_mse": 0.0021889895306089883,
+      "gt": {
+        "items": [
+          {
+            "name": "sweet potato",
+            "weight_g": 47.8
+          }
+        ],
+        "total_weight_g": 49.0,
+        "total_calories_kcal": 46.9,
+        "protein_g": 0.5,
+        "fat_g": 1.2,
+        "carbohydrate_g": 8.6
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "sweet potato",
+            "weight_g": 55.9
+          }
+        ],
+        "total_weight_g": 48.1,
+        "total_calories_kcal": 34.8,
+        "protein_g": 0.7,
+        "fat_g": 0.5,
+        "carbohydrate_g": 9.7
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"sweet potato\",\"weight_g\":55.9}],\"total_weight_g\":48.1,\"total_calories_kcal\":34.8,\"protein_g\":0.7,\"fat_g\":0.5,\"carbohydrate_g\":9.7}"
+    },
+    {
+      "dish_id": "dish_1561741139",
+      "schema_valid": true,
+      "sample_f1": 1.0,
+      "normalized_mse": 0.0022304900084864827,
+      "gt": {
+        "items": [
+          {
+            "name": "bacon",
+            "weight_g": 20.0
+          }
+        ],
+        "total_weight_g": 20.0,
+        "total_calories_kcal": 108.2,
+        "protein_g": 7.4,
+        "fat_g": 8.4,
+        "carbohydrate_g": 0.3
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "bacon",
+            "weight_g": 30.5
+          }
+        ],
+        "total_weight_g": 18.6,
+        "total_calories_kcal": 110.2,
+        "protein_g": 7.1,
+        "fat_g": 9.8,
+        "carbohydrate_g": 0.2
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"bacon\",\"weight_g\":30.5}],\"total_weight_g\":18.6,\"total_calories_kcal\":110.2,\"protein_g\":7.1,\"fat_g\":9.8,\"carbohydrate_g\":0.2}"
+    }
+  ],
+  "worst_5": [
+    {
+      "dish_id": "dish_1564170010",
+      "schema_valid": true,
+      "sample_f1": 0.3157894736842105,
+      "normalized_mse": 6.195262432932465,
+      "gt": {
+        "items": [
+          {
+            "name": "salmon",
+            "weight_g": 201.2
+          },
+          {
+            "name": "chicken thighs",
+            "weight_g": 185.5
+          },
+          {
+            "name": "tatsoi",
+            "weight_g": 76.4
+          },
+          {
+            "name": "tortilla",
+            "weight_g": 74.2
+          },
+          {
+            "name": "cheese",
+            "weight_g": 55.6
+          },
+          {
+            "name": "brown rice",
+            "weight_g": 40.2
+          },
+          {
+            "name": "broccoli",
+            "weight_g": 30.0
+          },
+          {
+            "name": "squash",
+            "weight_g": 30.0
+          },
+          {
+            "name": "zucchini",
+            "weight_g": 30.0
+          },
+          {
+            "name": "cucumbers",
+            "weight_g": 19.1
+          },
+          {
+            "name": "kale",
+            "weight_g": 19.1
+          },
+          {
+            "name": "tomatoes",
+            "weight_g": 18.5
+          }
+        ],
+        "total_weight_g": 831.0,
+        "total_calories_kcal": 1264.5,
+        "protein_g": 116.9,
+        "fat_g": 61.9,
+        "carbohydrate_g": 57.3
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "salmon",
+            "weight_g": 228.4
+          },
+          {
+            "name": "squash",
+            "weight_g": 157.1
+          },
+          {
+            "name": "brussels sprouts",
+            "weight_g": 138.6
+          },
+          {
+            "name": "chicken",
+            "weight_g": 72.2
+          },
+          {
+            "name": "cheese pizza",
+            "weight_g": 58.2
+          },
+          {
+            "name": "brown rice",
+            "weight_g": 39.9
+          },
+          {
+            "name": "spinach (raw)",
+            "weight_g": 18.6
+          }
+        ],
+        "total_weight_g": 561.0,
+        "total_calories_kcal": 645.1,
+        "protein_g": 40.8,
+        "fat_g": 32.6,
+        "carbohydrate_g": 63.7
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"salmon\",\"weight_g\":228.4},{\"name\":\"squash\",\"weight_g\":157.1},{\"name\":\"brussels sprouts\",\"weight_g\":138.6},{\"name\":\"chicken\",\"weight_g\":72.2},{\"name\":\"cheese pizza\",\"weight_g\":58.2},{\"name\":\"brown rice\",\"weight_g\":39.9},{\"name\":\"spinach (raw)\",\"weight_g\":18.6}],\"total_weight_g\":561.0,\"total_calories_kcal\":645.1,\"protein_g\":40.8,\"fat_g\":32.6,\"carbohydrate_g\":63.7}"
+    },
+    {
+      "dish_id": "dish_1561739805",
+      "schema_valid": true,
+      "sample_f1": 0.6666666666666666,
+      "normalized_mse": 5.764769928513518,
+      "gt": {
+        "items": [
+          {
+            "name": "cantaloupe",
+            "weight_g": 300.0
+          },
+          {
+            "name": "broccoli",
+            "weight_g": 264.0
+          },
+          {
+            "name": "berries",
+            "weight_g": 249.0
+          },
+          {
+            "name": "scrambled eggs",
+            "weight_g": 165.0
+          },
+          {
+            "name": "sweet potato",
+            "weight_g": 84.0
+          },
+          {
+            "name": "mixed greens",
+            "weight_g": 25.8
+          }
+        ],
+        "total_weight_g": 1102.0,
+        "total_calories_kcal": 696.4,
+        "protein_g": 29.1,
+        "fat_g": 23.3,
+        "carbohydrate_g": 101.3
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "berries",
+            "weight_g": 258.4
+          },
+          {
+            "name": "scrambled eggs",
+            "weight_g": 176.5
+          },
+          {
+            "name": "cantaloupe",
+            "weight_g": 133.1
+          },
+          {
+            "name": "honeydew melons",
+            "weight_g": 95.3
+          },
+          {
+            "name": "mixed greens",
+            "weight_g": 43.2
+          },
+          {
+            "name": "granola",
+            "weight_g": 8.7
+          }
+        ],
+        "total_weight_g": 490.8,
+        "total_calories_kcal": 399.1,
+        "protein_g": 15.8,
+        "fat_g": 20.1,
+        "carbohydrate_g": 50.2
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"berries\",\"weight_g\":258.4},{\"name\":\"scrambled eggs\",\"weight_g\":176.5},{\"name\":\"cantaloupe\",\"weight_g\":133.1},{\"name\":\"honeydew melons\",\"weight_g\":95.3},{\"name\":\"mixed greens\",\"weight_g\":43.2},{\"name\":\"granola\",\"weight_g\":8.7}],\"total_weight_g\":490.8,\"total_calories_kcal\":399.1,\"protein_g\":15.8,\"fat_g\":20.1,\"carbohydrate_g\":50.2}"
+    },
+    {
+      "dish_id": "dish_1566931674",
+      "schema_valid": true,
+      "sample_f1": 0.5454545454545454,
+      "normalized_mse": 5.351028169499517,
+      "gt": {
+        "items": [
+          {
+            "name": "chicken",
+            "weight_g": 136.0
+          },
+          {
+            "name": "mixed greens",
+            "weight_g": 91.0
+          },
+          {
+            "name": "olives",
+            "weight_g": 91.0
+          },
+          {
+            "name": "avocado",
+            "weight_g": 72.0
+          },
+          {
+            "name": "broccoli",
+            "weight_g": 71.0
+          },
+          {
+            "name": "parmesan cheese",
+            "weight_g": 27.0
+          }
+        ],
+        "total_weight_g": 531.0,
+        "total_calories_kcal": 991.0,
+        "protein_g": 58.4,
+        "fat_g": 76.8,
+        "carbohydrate_g": 23.1
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "chicken",
+            "weight_g": 199.5
+          },
+          {
+            "name": "broccoli",
+            "weight_g": 121.5
+          },
+          {
+            "name": "squash",
+            "weight_g": 95.2
+          },
+          {
+            "name": "zucchini",
+            "weight_g": 86.2
+          },
+          {
+            "name": "mixed greens",
+            "weight_g": 42.2
+          }
+        ],
+        "total_weight_g": 499.4,
+        "total_calories_kcal": 393.9,
+        "protein_g": 44.8,
+        "fat_g": 19.6,
+        "carbohydrate_g": 15.1
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"chicken\",\"weight_g\":199.5},{\"name\":\"broccoli\",\"weight_g\":121.5},{\"name\":\"squash\",\"weight_g\":95.2},{\"name\":\"zucchini\",\"weight_g\":86.2},{\"name\":\"mixed greens\",\"weight_g\":42.2}],\"total_weight_g\":499.4,\"total_calories_kcal\":393.9,\"protein_g\":44.8,\"fat_g\":19.6,\"carbohydrate_g\":15.1}"
+    },
+    {
+      "dish_id": "dish_1563910708",
+      "schema_valid": true,
+      "sample_f1": 0.2,
+      "normalized_mse": 3.5799337106044447,
+      "gt": {
+        "items": [
+          {
+            "name": "salmon",
+            "weight_g": 324.2
+          },
+          {
+            "name": "brown rice",
+            "weight_g": 64.8
+          },
+          {
+            "name": "green beans",
+            "weight_g": 52.7
+          },
+          {
+            "name": "spinach (raw)",
+            "weight_g": 50.4
+          }
+        ],
+        "total_weight_g": 555.0,
+        "total_calories_kcal": 786.2,
+        "protein_g": 83.0,
+        "fat_g": 36.2,
+        "carbohydrate_g": 26.5
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "cheese pizza",
+            "weight_g": 141.7
+          },
+          {
+            "name": "cauliflower",
+            "weight_g": 112.2
+          },
+          {
+            "name": "tofu",
+            "weight_g": 73.3
+          },
+          {
+            "name": "spinach (raw)",
+            "weight_g": 35.8
+          },
+          {
+            "name": "blueberries",
+            "weight_g": 6.8
+          },
+          {
+            "name": "radishes",
+            "weight_g": 6.8
+          }
+        ],
+        "total_weight_g": 352.7,
+        "total_calories_kcal": 507.1,
+        "protein_g": 19.5,
+        "fat_g": 41.8,
+        "carbohydrate_g": 59.3
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"cheese pizza\",\"weight_g\":141.7},{\"name\":\"cauliflower\",\"weight_g\":112.2},{\"name\":\"tofu\",\"weight_g\":73.3},{\"name\":\"spinach (raw)\",\"weight_g\":35.8},{\"name\":\"blueberries\",\"weight_g\":6.8},{\"name\":\"radishes\",\"weight_g\":6.8}],\"total_weight_g\":352.7,\"total_calories_kcal\":507.1,\"protein_g\":19.5,\"fat_g\":41.8,\"carbohydrate_g\":59.3}"
+    },
+    {
+      "dish_id": "dish_1561737293",
+      "schema_valid": true,
+      "sample_f1": 0.18181818181818182,
+      "normalized_mse": 3.502650595049242,
+      "gt": {
+        "items": [
+          {
+            "name": "pineapple",
+            "weight_g": 126.0
+          },
+          {
+            "name": "sausage",
+            "weight_g": 117.0
+          },
+          {
+            "name": "cantaloupe",
+            "weight_g": 116.0
+          },
+          {
+            "name": "broccoli",
+            "weight_g": 72.0
+          },
+          {
+            "name": "hash browns",
+            "weight_g": 60.0
+          }
+        ],
+        "total_weight_g": 636.0,
+        "total_calories_kcal": 801.8,
+        "protein_g": 41.9,
+        "fat_g": 46.1,
+        "carbohydrate_g": 55.8
+      },
+      "pred": {
+        "items": [
+          {
+            "name": "cantaloupe",
+            "weight_g": 217.4
+          },
+          {
+            "name": "grapes",
+            "weight_g": 133.1
+          },
+          {
+            "name": "honeydew melons",
+            "weight_g": 104.4
+          },
+          {
+            "name": "cucumbers",
+            "weight_g": 16.7
+          },
+          {
+            "name": "bell peppers",
+            "weight_g": 14.7
+          },
+          {
+            "name": "radishes",
+            "weight_g": 13.9
+          }
+        ],
+        "total_weight_g": 446.5,
+        "total_calories_kcal": 299.5,
+        "protein_g": 11.0,
+        "fat_g": 9.0,
+        "carbohydrate_g": 46.3
+      },
+      "raw_pred_text": "{\"items\":[{\"name\":\"cantaloupe\",\"weight_g\":217.4},{\"name\":\"grapes\",\"weight_g\":133.1},{\"name\":\"honeydew melons\",\"weight_g\":104.4},{\"name\":\"cucumbers\",\"weight_g\":16.7},{\"name\":\"bell peppers\",\"weight_g\":14.7},{\"name\":\"radishes\",\"weight_g\":13.9}],\"total_weight_g\":446.5,\"total_calories_kcal\":299.5,\"protein_g\":11.0,\"fat_g\":9.0,\"carbohydrate_g\":46.3}"
+    }
+  ],
+  "invalid_examples": []
+}

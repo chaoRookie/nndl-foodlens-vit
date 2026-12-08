@@ -6,8 +6,8 @@
 - **设计人**：肥肥（冯浩岩）
 - **代码仓库**：本地 `~/神网课设/nndl课程设计-foodlens-vit/`（任务二源码隔离于独立目录 `task2/`，任务一核心文件零改动）
 - **数据来源**：`~/神网课设/资料/神网课设作业资料/`（`nutrition5k-student-v1`，共 3,258 条样本）
-- **更新日期**：2026-12-07
-- **当前状态**：**T2-M0 需求与系统架构及全部实施开关一次性锁定**（经肥肥授权统一拍板，完整端到端执行 T2-M1 → T2-M6），已完成两轮独立全量只读数据体检（派派全量初检 + GPT 6.2 Sol 7 项深度复检）。
+- **更新日期**：2026-12-08
+- **当前状态**：**T2-M0 → T2-M6 全流程已端到端交付完成**（含 16/16 单元测试、3,258 张全量 SAM+DA2 无标注几何特征提取、7 组 RTX 5090 D v2 受控消融训练与验证、以及冻结模型 `A2_da2_b2/best_mse.pt` 在官方 506 条 `test` 集上的唯一一次终冻交卷评测）。
 
 ---
 
@@ -122,7 +122,7 @@
   - **SAM 特征（4 通道）**：基于 `facebook/sam-vit-base` 在自动规则网格提示下无标注推理产出——① 前景食物合并掩码、② 多区域分割边界图、③ 归一化区域面积图、④ 局部实例密度图。
   - **DA2 特征（3 通道）**：基于 `depth-anything/Depth-Anything-V2-Small-hf` 自动推理产出——① 单图归一化相对深度、② 相对盘面高度图 `ReLU(depth - plate_border_median)`、③ 深度梯度幅值图。
   - **旁路空间编码器（`task2/fusion.py`）**：4 层 stride-2 卷积下采样（`384 → 24`，严格对齐 `16×16` patch 网格，通道 `C_aux → 192 → 384 → 768`）+ `LayerNorm` + 零初始化可学习门控 `tanh(gate) * aux_tokens`；另提取最多 10 维全局几何摘要向量（含 SAM 掩码加权 DA2 相对高度体积积分），经零初始化门控线性层并入全局回归头。
-- **还没测的数**：SAM / DA2 离线特征抽取耗时、缓存体积、前向显存增量：**未知，待真实值**。
+- **实测结果（RTX 5090 D v2，3,258 图）**：DA2（`Depth-Anything-V2-Small-hf`, `batch=32`, BF16）耗时 **104.58 s**（32 ms/图）；SAM（`sam-vit-base`, `8×8` 规则网格提示, BF16）耗时 **363.55 s**（112 ms/图）；全量缓存目录占 **3.4 GB**；启用 F2 旁路后训练显存峰值从 **19,027.8 MB**（`A0`）增至 **21,096.3 MB**（`A2`）/ **21,200.3 MB**（`A3`）。
 - **交给 AI 写的纯代码**：`task2/fusion.py`、`task2/extract_geo_features.py`（自动由输入 RGB 提取 SAM / DA2 特征的独立管线）及对应形状与零初始化等价性单元测试。
 
 ---
@@ -142,7 +142,7 @@
   - **全局营养回归头**：输入 `[v_cls, mean_pool(memory_fused)]` 拼接（`1536` 维，开启 F2 时叠加零初始化门控全局几何分支）→ `LayerNorm(1536) → Linear(1536, 512) → GELU → Dropout(0.1) → Linear(512, 5)`。
   - 推理期解码策略：贪心解码 + 已生成食材 ID 屏蔽 + 强制 `min_items = 1, max_items = 16`。
   - 消融组 2 纯 Seq2Seq 对照模型（`B-Seq2Seq`）：复用同一 `ViTEncoder` + 4 层 `TransformerDecoder`，使用任务二 JSON 专用 WordPiece 词表（`artifacts/vocab_task2_seq2seq.json`，`vocab_size = 512`，`max_len = 224`）直接自回归生成规范 JSON 字符串。
-- **还没测的数**：总参数量、单张前向与解码耗时、单卡训练显存：**未知，待真实值**。
+- **实测结果（RTX 5090 D v2）**：纯 RGB B2（`A0`）总参数量 **125,009,414**（全可训练），F2 + SAM + DA2（`A3`）总参数量 **128,704,634**；单卡 `batch_size=32` BF16 峰值显存 **19.0 GB**（`A0`）~ **21.2 GB**（`A3`）~ **21.9 GB**（`B-Seq2Seq`）。
 - **交给 AI 写的纯代码**：`task2/model.py`（B2 双头模型封装、推理去重解码与确定性 JSON 组装器）及 `tests/test_t2_m2_model.py`（前向形状、因果掩码、梯度回传、100% 合法 JSON 不变量测试）。
 
 ---
@@ -160,7 +160,7 @@
   - 回归损失：`SmoothL1Loss(beta=0.25)`（在 `log1p` 空间兼具近零点平滑与长尾稳健）；名称交叉熵：`label_smoothing = 0.05`。
   - 三分支权重：`λ_name = 1.0`、`λ_item = 1.0`、`λ_global = 2.0`。
   - 优化器与调度：`AdamW`（`betas = (0.9, 0.999)`、`weight_decay = 0.01`，Bias/LayerNorm/Embedding/Gate 免衰减）、分层学习率（编码器 `3e-5`，解码器/融合/回归头 `3e-4`）、线性 Warmup `10%` + Cosine 退火至 `1e-6`、`epochs = 30`、早停耐心值 `8`（当 `micro-F1` 与 `Normalized Mean MSE` 连续 8 轮均无改善时早停）、梯度裁剪 `1.0`、RTX 5090 使用原生 `BF16` 混合精度。
-- **还没测的数**：RTX 5090 D v2 单 epoch 训练耗时、收敛轮数、显存峰值：**未知，待真实值**。
+- **实测结果（RTX 5090 D v2, BF16）**：`A0` 单 epoch ~**20.5 s**（30 轮共 **652.37 s**，显存峰值 **19,027.8 MB**）；`A1` 30 轮 **756.0 s**；`A2` 30 轮 **748.93 s**；`A3` 26 轮早停 **675.91 s**；`B-Seq2Seq` 27 轮早停 **897.21 s**（峰值 **21,940.3 MB**）；`A0-task1-init` 30 轮 **647.55 s**；`A0-keep-outliers` 30 轮 **619.55 s**。
 - **交给 AI 写的纯代码**：`task2/train.py`、`task2/infer.py`、`task2/main.py` 及 `tests/test_t2_m4_train.py`。
 
 ---
@@ -188,7 +188,9 @@
     6. 跨划分高相似敏感性对照（评估集剔除与训练集高度相似样本后的敏感性分数）。
 - **统一锁定的接口约定（一次性拍板 ✓）**：
   - `predictions.jsonl` 每行兼容 `{"dish_id": "...", "prediction_text": "..."}` 与 `{"dish_id": "...", "prediction_json": {...}}`（若同时存在优先按 `prediction_text` 字符串严格走解析检验，确保跨路线对比公平）。
-- **还没测的数**：全部基线与消融模型在验证集/测试集上的评测分数：**未知，待真实值**。
+- **全量实测汇总（7 组 `val` 消融 + T2-M6 官方 `test` 终冻成绩）**：详细 JSON 与 6 类切片诊断归档于 `results_task2/`。
+  - **验证集（`val`, 414 条）主指标摘要**：`A0` (`best_mse`) `Valid 100% / micro-F1 0.4037 / Norm MSE 0.3106 / Raw MSE 3,470.2 / 分项 MAE 33.76 g`；`A1 (+SAM)` `best_f1` 分项 MAE 降至 **30.49 g**、`CIDEr-D 34.38`；**`A2 (+DA2)` (`best_mse`, ep24)** 取得全组最低 **`Norm MSE 0.2889`**（`-7.0%`）、最低 **`Raw MSE 3,236.6`**、分项 MAE **30.88 g**、`total_weight_g` MAE **45.4 g**（偏差 `+0.8 g`）；`A3 (+SAM+DA2)` (`best_mse`, ep18) `micro-F1 0.4065 / Norm MSE 0.3048`；`B-Seq2Seq` 存在非法 JSON（合法率 `97.34%–99.28%`）与自回归数字重复爆炸（`best_f1` `Norm MSE 2.0442 / Raw 73,562.7`，`best_mse` `Norm MSE 0.6430 / Raw 11,381.2`）；`A0-task1-init` (`best_f1`) 取得最高 `sample-F1 0.5168` 与 `CIDEr-D 34.52`（`Norm MSE 0.3312`）；`A0-keep-outliers` (`best_mse`) 退化至 `Norm MSE 0.3228 / Raw 4,090.5 / micro-F1 0.3872`。
+  - **T2-M6 官方冻结测试集（`test`, 506 条，唯一一次解封 `A2_da2_b2/best_mse.pt`）**：`Valid JSON 100.0%`｜`Schema 100.0%`｜`micro-F1 0.5297`（P 0.5576 / R 0.5045）｜`sample-F1 0.6419`｜`Norm MSE 0.2451`｜`Raw MSE 2,805.77`｜分项克重 MAE **26.82 g**（891 项命中）｜`total_weight_g` MAE **36.76 g**（RMSE 53.94 g）｜`total_calories_kcal` MAE **63.23 kcal**｜`protein` 5.85 g / `fat` 4.17 g / `carb` 5.46 g｜`BLEU@4 34.38 / ROUGE-L 66.53 / METEOR 43.02 / CIDEr-D 52.00`；剔除 6 条跨划分高相似样本敏感性对照（n=500）为 `micro-F1 0.5281 / Norm MSE 0.2469`。
 - **交给 AI 写的纯代码**：`task2/metrics.py`（独立评测 CLI、导出 `eval_summary_task2.json` / `slice_diagnostics.json` / `qualitative_samples_task2.json`）及 `tests/test_t2_m3_metrics.py`。
 
 ---
@@ -239,12 +241,12 @@
 +------------- [ 任务二里程碑进度（T2-M0 至 T2-M6） ] --------------+
 |                                                                   |
 | [x]  T2-M0  需求与架构设计定稿            M0 五道架构题全部锁定   |
-| [ ]  T2-M1  数据、155 词表与 P1 预处理    待锁细节开关后开工      |
-| [ ]  T2-M2  B2 纯 RGB 双头模型与组装层    复用任务一编码器/解码器 |
-| [ ]  T2-M3  独立评测器 CLI 与边界测试     与队友共用同一评测口径  |
-| [ ]  T2-M4  训练管线、探针与基线 A0       5090 跑通纯 RGB 基线    |
-| [ ]  T2-M5  SAM/DA2 管线与四组全量消融    F2 融合与全部对照实验   |
-| [ ]  T2-M6  最终冻结与官方测试集单次评测  需肥肥批准后解封测试集  |
+| [x]  T2-M1  数据、155 词表与 P1 预处理    全量 3,258 图校验通过   |
+| [x]  T2-M2  B2 纯 RGB 双头模型与组装层    复用任务一编码器/解码器 |
+| [x]  T2-M3  独立评测器 CLI 与边界测试     16/16 单测与 E2 全绿    |
+| [x]  T2-M4  训练管线、探针与基线 A0       5090 跑通纯 RGB 基线    |
+| [x]  T2-M5  SAM/DA2 管线与四组全量消融    7 组受控消融全部归档    |
+| [x]  T2-M6  最终冻结与官方测试集单次评测  A2 终冻 506 条交卷完毕  |
 |                                                                   |
 +-------------------------------------------------------------------+
 ```

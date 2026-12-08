@@ -215,7 +215,7 @@ def compute_subset_metrics(
             metrics=E2_TEXT_METRICS,
             use_ptb=use_ptb,
         )
-        text_scores = report["scores"]
+        text_scores = report["scaled_scores"]
 
     return {
         "n_total": n_total,

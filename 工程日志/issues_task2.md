@@ -125,3 +125,20 @@
   2. 修正 `task2/model.py:321` 读取 `hyp["token_ids"]`。
   3. 在 `task2/metrics.py:356-361` 过滤 `train_std_5[k] > 0.0` 维度，与汇总指标口径一致。
 - **验证结果**：在 `win` 重新执行 `~/foodlens-env/bin/python -m pytest -v tests/test_t2_*.py`，**15/15 全部通过**（耗时 7.47s）；任务一原有 63 项回归全通过（CPU 模式下 `test_infer_and_main_end_to_end` 通过），任务一根目录 8 个核心模块 `git diff` 为空。
+
+---
+
+## T2-ISSUE-07 · 2026-12-08｜首次真机 E2 文本评测触发 `KeyError: 'scores'` 与 `win` 直连 HuggingFace 不可达
+
+- **最初现象**：
+  1. 在 `win` 预拉 `depth-anything/Depth-Anything-V2-Small-hf` 时，未设镜像直接请求 `huggingface.co` 抛出 `[Errno 101] Network is unreachable`。
+  2. `A0`（纯 RGB B2 基线）30 轮完整训练结束后，在 `val` 上执行含 E2 文本指标的完整 `task2.main infer` 时，PTBTokenizer 与 BLEU 计算成功，随后在 `task2/metrics.py:218` 抛出 `KeyError: 'scores'`。
+- **排查发现过程**：
+  1. 复查 `win` 网络连通性：`hf-mirror.com` 返回 `HTTP/2 200`，通过 `export HF_ENDPOINT=https://hf-mirror.com` 后 DA2（12.2s）与 SAM（44.7s）权重均顺利下载加载。
+  2. 核对任务一根目录 `metrics.py:279-286` 的 `evaluate_captions` 返回字典，实际键名为 `"raw_scores"` 与 `"scaled_scores"`（按任务一 0–100 百分制口径），不存在 `"scores"` 键；原有 `tests/test_t2_m3_metrics.py` 全部关闭了 `compute_text_metrics`，未能覆盖该分支。
+- **根本原因**：`task2/metrics.py` 复用任务一 `evaluate_captions` 时返回键名笔误，且单元测试漏测 `compute_text_metrics=True` 分支。
+- **最终解决**：
+  1. 将 `task2/metrics.py:218` 修正为 `text_scores = report["scaled_scores"]`，与任务一百分制文本指标口径严格一致；
+  2. 在 `tests/test_t2_m3_metrics.py` 新增 `test_text_metrics_uses_scaled_scores` 覆盖该路径；
+  3. 在 `win` 执行脚本中显式设置 `HF_ENDPOINT=https://hf-mirror.com` 与 `PATH="/home/feifei/.local/jdk-11/bin:$PATH"`。
+- **验证结果**：已提交修复并在 `win` 重跑 `pytest`（16/16）及 `A0` 完整 `val` 评测（PTB + BLEU@4 + METEOR + ROUGE-L + CIDEr-D）。

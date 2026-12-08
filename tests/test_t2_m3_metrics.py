@@ -115,3 +115,22 @@ def test_metrics_cli_end_to_end(tmp_path):
     assert (out_dir / "eval_summary_task2.json").exists()
     assert (out_dir / "slice_diagnostics.json").exists()
     assert (out_dir / "qualitative_samples_task2.json").exists()
+
+
+def test_text_metrics_uses_scaled_scores(monkeypatch):
+    import metrics as task1_metrics
+
+    gt, split = _sample_gt_and_split()
+    preds = {r["dish_id"]: {"dish_id": r["dish_id"], "prediction_text": r["target_text"]} for r in gt}
+    fake_scores = {"BLEU@4": 100.0, "METEOR": 100.0, "ROUGE-L": 100.0, "CIDEr-D": 1000.0}
+
+    def fake_evaluate_captions(refs, hyps, metrics=None, use_ptb=True, **kwargs):
+        return {
+            "scale": 100.0,
+            "raw_scores": {k: v / 100.0 for k, v in fake_scores.items()},
+            "scaled_scores": fake_scores,
+        }
+
+    monkeypatch.setattr(task1_metrics, "evaluate_captions", fake_evaluate_captions)
+    summary, _, _ = evaluate_predictions(gt, preds, split, split_name="val", compute_text_metrics=True, use_ptb=False)
+    assert summary["primary_valid_only"]["text_metrics"] == fake_scores

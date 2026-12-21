@@ -18,7 +18,7 @@ FIELDS = ("图号", "位置", "描述", "主菜", "可见配菜数", "说对配�
 
 EXTRA = ("E3","E4","E5","E6")
 COMPARISONS = PAIRS + tuple((name,"E0") for name in EXTRA) + (
-    ("E1a","E3"),("E4","E3"),("E1a","E4"),("E5","E1b"),("E6","E2"),("E6","E5"),("E5","E3"),("E6","E3")
+    ("E1a","E3"),("E4","E3"),("E1a","E4"),("E5","E1b"),("E6","E2"),("E6","E5"),("E5","E3"),("E6","E3"),("E6","E4"),("E5","E4")
 )
 
 
@@ -79,7 +79,7 @@ def summarize(data, ids):
                 pairs={f"{m}-{b}":compare(ordered[m],ordered[b]) for m,b in COMPARISONS if m in ordered and b in ordered})
 
 
-def pack(data, selection, root, dest):
+def pack(data, selection, root, dest, modes=MODELS):
     import pyarrow.parquet as pq
     if len(selection) != 100 or len({data["E0"][i]["category"] for i in selection}) != 100:
         raise ValueError("expected 100 distinct categories")
@@ -99,7 +99,7 @@ def pack(data, selection, root, dest):
             raise ValueError(i)
     dest.mkdir(parents=True)
     key = {}
-    rng = random.Random(20261221)
+    rng = random.Random(20261221 if modes == MODELS else 20261222)
     with (dest/"盲评.csv").open("w",encoding="utf-8-sig",newline="") as f:
         out = csv.writer(f)
         out.writerow(FIELDS)
@@ -108,31 +108,36 @@ def pack(data, selection, root, dest):
             ext = "png" if blob.startswith(b"\x89PNG") else "jpg"
             filename = f"image_{number:03}.{ext}"
             (dest/filename).write_bytes(blob)
-            models = rng.sample(MODELS,4)
+            models = rng.sample(modes,len(modes))
             key[filename] = dict(index=i,models=models)
-            for pos,m in zip("ABCD",models):
+            for pos,m in zip("ABCDEFGH",models):
                 out.writerow([filename,pos,data[m][i]["prediction"],*([""]*8)])
-    (dest/"填写说明.txt").write_text("先看原图，记录可辨认的主要配菜数量，再逐句判断。同图的可见配菜数保持一致。\n主菜填 正确、错误、泛称、未知。未提主菜归入泛称。\n说对配菜数填非负整数。虚构、重复、语病填 是、否、未知。看不清请填未知。\n排名填 1 到 4，1 最好，允许并列。无法排名填未知。理由简述具体依据。\n请保留图号、位置和原始描述，保存为 UTF-8 CSV。\n")
+    (dest/"填写说明.txt").write_text("先看原图，记录可辨认的主要配菜数量，再逐句判断。同图的可见配菜数保持一致。\n主菜填 正确、错误、泛称、未知。未提主菜归入泛称。\n说对配菜数填非负整数。虚构、重复、语病填 是、否、未知。看不清请填未知。\n排名填 1 到本图描述总数，1 最好，允许并列。无法排名填未知。理由简述具体依据。\n请保留图号、位置和原始描述，保存为 UTF-8 CSV。\n")
     return key
 
 
 def tally(path, key, data):
     with path.open(encoding="utf-8-sig",newline="") as f:
         rows = list(csv.DictReader(f))
-    scored = {m:{} for m in MODELS}
+    modes = tuple(next(iter(key.values()))["models"])
+    if any(sorted(x["models"])!=sorted(modes) for x in key.values()):
+        raise ValueError("inconsistent mapping")
+    positions = list("ABCDEFGH"[:len(modes)])
+    allowed = ["未知"] + [str(i+1) for i in range(len(modes))]
+    scored = {m:{} for m in modes}
     totals = {}
     for row in rows:
         file = row["图号"]
         entry = key[file]
-        if row["位置"] not in list("ABCD"):
+        if row["位置"] not in positions:
             raise ValueError(file)
-        m = entry["models"]["ABCD".index(row["位置"])]
+        m = entry["models"][positions.index(row["位置"])]
         if file in scored[m] or row["描述"] != data[m][entry["index"]]["prediction"]:
             raise ValueError(file)
         if row["主菜"] not in ("正确","错误","泛称","未知") or any(row[k] not in ("是","否","未知") for k in ("虚构","重复","语病")):
             raise ValueError(file)
         total, hit = int(row["可见配菜数"]), int(row["说对配菜数"])
-        if not 0 <= hit <= total or totals.setdefault(file,total) != total or row["排名"] not in ("1","2","3","4","未知"):
+        if not 0 <= hit <= total or totals.setdefault(file,total) != total or row["排名"] not in allowed:
             raise ValueError(file)
         scored[m][file] = row
     if any(set(scores) != set(key) for scores in scored.values()):
@@ -143,7 +148,9 @@ def tally(path, key, data):
         models[m] = {k:dict(Counter(r[k] for r in items)) for k in ("主菜","虚构","重复","语病")}
         models[m]["配菜召回率"] = sum(int(r["说对配菜数"]) for r in items)/sum(totals.values()) if sum(totals.values()) else None
     pairs = {}
-    for m,b in PAIRS:
+    for m,b in COMPARISONS:
+        if m not in modes or b not in modes:
+            continue
         counts = Counter()
         for file in key:
             a,c = scored[m][file], scored[b][file]
@@ -164,7 +171,10 @@ def main():
     parser.add_argument("--results", type=Path, default=Path("results_grpo"))
     parser.add_argument("--parquet", type=Path)
     parser.add_argument("--ratings", type=Path)
+    parser.add_argument("--second",action="store_true")
     args = parser.parse_args()
+    modes = ("E0",)+EXTRA if args.second else MODELS
+    suffix = "_second" if args.second else ""
     root = args.results
     data = {"E0":read(args.base)}
     data.update({m:read(root/m) for m in MODELS[1:]+EXTRA if (root/m/"predictions.jsonl").exists()})
@@ -186,13 +196,13 @@ def main():
             stats["within_two_points"] = stats["delta"] >= -2
     (root/"summary.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     if args.parquet:
-        if not set(MODELS).issubset(data):
+        if not set(modes).issubset(data):
             raise ValueError("missing candidate predictions")
-        key = pack(data,json.loads((root/"selection.json").read_text()),args.parquet,root/"blind")
-        (root/"key.json").write_text(json.dumps(key))
+        key = pack(data,json.loads((root/"selection.json").read_text()),args.parquet,root/("blind"+suffix),modes)
+        (root/("key"+suffix+".json")).write_text(json.dumps(key))
     if args.ratings:
-        result = tally(args.ratings,json.loads((root/"key.json").read_text()),data)
-        (root/"human.json").write_text(json.dumps(result,ensure_ascii=False,indent=2))
+        result = tally(args.ratings,json.loads((root/("key"+suffix+".json")).read_text()),data)
+        (root/("human"+suffix+".json")).write_text(json.dumps(result,ensure_ascii=False,indent=2))
 
 
 if __name__ == "__main__":

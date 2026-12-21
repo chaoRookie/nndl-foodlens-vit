@@ -1,0 +1,52 @@
+{
+  "split": "val",
+  "strategy": "beam",
+  "beam_size": 3,
+  "length_penalty_alpha": 0.6,
+  "use_cache": true,
+  "val_loss": null,
+  "primary_metric": "CIDEr-D",
+  "reported_metrics": [
+    "BLEU@4",
+    "METEOR",
+    "CIDEr-D",
+    "SPICE"
+  ],
+  "scale": 100.0,
+  "raw_scores": {
+    "BLEU@1": 0.3646729382435104,
+    "BLEU@2": 0.2060642848585817,
+    "BLEU@3": 0.12393368935252493,
+    "BLEU@4": 0.07529046612084662,
+    "ROUGE-L": 0.3119243385007332,
+    "METEOR": 0.14960715563340363,
+    "CIDEr-D": 0.7117717255260435,
+    "SPICE": 0.19340393759474014
+  },
+  "scaled_scores": {
+    "BLEU@1": 36.4673,
+    "BLEU@2": 20.6064,
+    "BLEU@3": 12.3934,
+    "BLEU@4": 7.529,
+    "ROUGE-L": 31.1924,
+    "METEOR": 14.9607,
+    "CIDEr-D": 71.1772,
+    "SPICE": 19.3404
+  },
+  "generation_elapsed_sec": 24.167,
+  "scoring_elapsed_sec": 56.738,
+  "num_samples": 1976,
+  "checkpoint_meta": {},
+  "meta": {
+    "num_samples": 1976,
+    "use_ptb": true,
+    "elapsed_sec": 56.738,
+    "torch_version": "2.15.0+cu132",
+    "pycocoevalcap_version": "1.2",
+    "java_version": "openjdk version \"11.0.33.1\" 2026-11-17",
+    "git": {
+      "commit": null,
+      "dirty": null
+    }
+  }
+}

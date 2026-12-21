@@ -21,3 +21,6 @@ results_grpo/blind/
 results_grpo/key.json
 results_grpo/*.zip
 results_grpo/human.json
+results_grpo/blind_second/
+results_grpo/key_second.json
+results_grpo/human_second.json

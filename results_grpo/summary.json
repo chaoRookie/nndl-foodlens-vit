@@ -135,6 +135,142 @@
         "SPICE": 19.7162
       },
       "cider": 73.19077478134558
+    },
+    "E3": {
+      "count": 1976,
+      "unique": 1974,
+      "literal": 842,
+      "adjacent": 93,
+      "trigram": 193,
+      "unfinished": 0,
+      "mean_words": 16.363866396761132,
+      "most_frequent": [
+        [
+          "a glass of yellow carrot juice with a spoon inserted in it",
+          2
+        ],
+        [
+          "a plate of coda alla vaccinara cooked with tomatoes onions and onions",
+          2
+        ],
+        [
+          "on the white square plate is a piece of baked butter cookies with a piece of bread on top",
+          1
+        ]
+      ],
+      "metrics": {
+        "BLEU@1": 36.4673,
+        "BLEU@2": 20.6064,
+        "BLEU@3": 12.3934,
+        "BLEU@4": 7.529,
+        "ROUGE-L": 31.1924,
+        "METEOR": 14.9607,
+        "CIDEr-D": 71.1772,
+        "SPICE": 19.3404
+      },
+      "cider": 71.17717255260435
+    },
+    "E4": {
+      "count": 1976,
+      "unique": 1968,
+      "literal": 779,
+      "adjacent": 22,
+      "trigram": 336,
+      "unfinished": 0,
+      "mean_words": 15.90587044534413,
+      "most_frequent": [
+        [
+          "a plate of tomato bredie with a red sauce on a white plate",
+          3
+        ],
+        [
+          "a piece of tourtiere with a crispy crust on a white plate",
+          2
+        ],
+        [
+          "a plate of deep fried shrimp balls with a crispy crust on a white plate",
+          2
+        ]
+      ],
+      "metrics": {
+        "BLEU@1": 35.2274,
+        "BLEU@2": 20.0593,
+        "BLEU@3": 12.1181,
+        "BLEU@4": 7.4032,
+        "ROUGE-L": 31.4942,
+        "METEOR": 13.8135,
+        "CIDEr-D": 67.2572,
+        "SPICE": 18.0407
+      },
+      "cider": 67.25719884752375
+    },
+    "E5": {
+      "count": 1976,
+      "unique": 1976,
+      "literal": 878,
+      "adjacent": 86,
+      "trigram": 231,
+      "unfinished": 0,
+      "mean_words": 16.022267206477732,
+      "most_frequent": [
+        [
+          "on the white rectangular plate is a piece of baked bread rolls with small pieces of bacon on top",
+          1
+        ],
+        [
+          "a piece of aebleflaesk with crispy skin topped with a piece of red bean paste",
+          1
+        ],
+        [
+          "a plate of golden pork knuckles and juicy pork knuckle served with a piece of green leaf on the side",
+          1
+        ]
+      ],
+      "metrics": {
+        "BLEU@1": 36.139,
+        "BLEU@2": 20.7358,
+        "BLEU@3": 12.6873,
+        "BLEU@4": 7.8031,
+        "ROUGE-L": 31.6574,
+        "METEOR": 14.9922,
+        "CIDEr-D": 73.3917,
+        "SPICE": 19.7385
+      },
+      "cider": 73.39173423546332
+    },
+    "E6": {
+      "count": 1976,
+      "unique": 1975,
+      "literal": 889,
+      "adjacent": 105,
+      "trigram": 213,
+      "unfinished": 0,
+      "mean_words": 15.785425101214575,
+      "most_frequent": [
+        [
+          "a paper box of golden and crispy fried chicken nuggets with crispy skin",
+          2
+        ],
+        [
+          "a piece of bread on the top of a few pieces of bread on top of them",
+          1
+        ],
+        [
+          "a piece of aebleflaesk with two pieces of fried pork belly on the top and a piece of apple on the side",
+          1
+        ]
+      ],
+      "metrics": {
+        "BLEU@1": 36.2884,
+        "BLEU@2": 20.942,
+        "BLEU@3": 12.9177,
+        "BLEU@4": 8.0467,
+        "ROUGE-L": 32.2506,
+        "METEOR": 15.0528,
+        "CIDEr-D": 74.2255,
+        "SPICE": 20.0298
+      },
+      "cider": 74.22547739735143
     }
   },
   "pairs": {
@@ -304,6 +440,472 @@
         1237,
         1267,
         1272
+      ]
+    },
+    "E3-E0": {
+      "delta": 0.16167329958554433,
+      "ci95": [
+        -2.369231456224696,
+        2.702705173329955
+      ],
+      "gained": 148,
+      "lost": 123,
+      "gained_examples": [
+        134,
+        397,
+        545,
+        549,
+        592,
+        600,
+        688,
+        798,
+        1070,
+        1275
+      ],
+      "lost_examples": [
+        482,
+        507,
+        560,
+        723,
+        829,
+        1170,
+        1192,
+        1273,
+        1725,
+        2090
+      ],
+      "within_two_points": true
+    },
+    "E4-E0": {
+      "delta": -3.7583004054950493,
+      "ci95": [
+        -6.681298661437246,
+        -0.9715721912955463
+      ],
+      "gained": 133,
+      "lost": 171,
+      "gained_examples": [
+        134,
+        629,
+        688,
+        798,
+        911,
+        1217,
+        1222,
+        1236,
+        1237,
+        1319
+      ],
+      "lost_examples": [
+        10,
+        89,
+        182,
+        291,
+        316,
+        321,
+        560,
+        723,
+        846,
+        886
+      ],
+      "within_two_points": false
+    },
+    "E5-E0": {
+      "delta": 2.3762349824445153,
+      "ci95": [
+        -0.040783632338055695,
+        4.815582165991899
+      ],
+      "gained": 157,
+      "lost": 96,
+      "gained_examples": [
+        134,
+        397,
+        545,
+        592,
+        600,
+        688,
+        798,
+        911,
+        1070,
+        1088
+      ],
+      "lost_examples": [
+        89,
+        560,
+        723,
+        788,
+        1021,
+        1170,
+        1671,
+        1725,
+        2090,
+        2117
+      ],
+      "within_two_points": true
+    },
+    "E6-E0": {
+      "delta": 3.2099781443326236,
+      "ci95": [
+        0.8650848582995957,
+        5.56221086791498
+      ],
+      "gained": 169,
+      "lost": 97,
+      "gained_examples": [
+        134,
+        592,
+        600,
+        688,
+        798,
+        911,
+        1070,
+        1217,
+        1222,
+        1236
+      ],
+      "lost_examples": [
+        321,
+        560,
+        723,
+        829,
+        1021,
+        1170,
+        1192,
+        1273,
+        2117,
+        2342
+      ],
+      "within_two_points": true
+    },
+    "E1a-E3": {
+      "delta": 7.353543925823104,
+      "ci95": [
+        4.495314081477733,
+        10.401506468876516
+      ],
+      "gained": 145,
+      "lost": 191,
+      "gained_examples": [
+        482,
+        507,
+        560,
+        629,
+        911,
+        1170,
+        1192,
+        1217,
+        1222,
+        1594
+      ],
+      "lost_examples": [
+        134,
+        291,
+        316,
+        397,
+        549,
+        592,
+        688,
+        752,
+        820,
+        886
+      ]
+    },
+    "E4-E3": {
+      "delta": -3.9199737050805936,
+      "ci95": [
+        -6.9479466725708505,
+        -0.9775648696862355
+      ],
+      "gained": 150,
+      "lost": 213,
+      "gained_examples": [
+        482,
+        507,
+        629,
+        829,
+        911,
+        1217,
+        1222,
+        1236,
+        1237,
+        1273
+      ],
+      "lost_examples": [
+        10,
+        89,
+        182,
+        291,
+        316,
+        321,
+        397,
+        545,
+        549,
+        592
+      ]
+    },
+    "E1a-E4": {
+      "delta": 11.273517630903697,
+      "ci95": [
+        8.531698534919027,
+        14.026810107540486
+      ],
+      "gained": 166,
+      "lost": 149,
+      "gained_examples": [
+        10,
+        89,
+        182,
+        321,
+        545,
+        560,
+        600,
+        846,
+        1077,
+        1153
+      ],
+      "lost_examples": [
+        134,
+        688,
+        752,
+        820,
+        829,
+        1003,
+        1236,
+        1237,
+        1267,
+        1272
+      ]
+    },
+    "E5-E1b": {
+      "delta": 1.0864035807806545,
+      "ci95": [
+        -1.6541081540991895,
+        3.8161660412449376
+      ],
+      "gained": 141,
+      "lost": 174,
+      "gained_examples": [
+        10,
+        134,
+        321,
+        397,
+        545,
+        752,
+        798,
+        1188,
+        1192,
+        1195
+      ],
+      "lost_examples": [
+        89,
+        549,
+        560,
+        629,
+        773,
+        788,
+        818,
+        1021,
+        1217,
+        1236
+      ]
+    },
+    "E6-E2": {
+      "delta": 1.0347026160058448,
+      "ci95": [
+        -1.5295563626012152,
+        3.577427011639675
+      ],
+      "gained": 125,
+      "lost": 162,
+      "gained_examples": [
+        592,
+        1070,
+        1267,
+        1272,
+        1319,
+        1350,
+        1789,
+        1923,
+        1956,
+        2044
+      ],
+      "lost_examples": [
+        56,
+        318,
+        702,
+        818,
+        946,
+        1021,
+        1088,
+        1170,
+        1574,
+        1594
+      ]
+    },
+    "E6-E5": {
+      "delta": 0.8337431618881084,
+      "ci95": [
+        -1.496458496963563,
+        3.038096391700402
+      ],
+      "gained": 113,
+      "lost": 102,
+      "gained_examples": [
+        89,
+        788,
+        1217,
+        1236,
+        1597,
+        1671,
+        1725,
+        1773,
+        1872,
+        1923
+      ],
+      "lost_examples": [
+        321,
+        397,
+        545,
+        829,
+        1088,
+        1192,
+        1195,
+        1273,
+        1275,
+        1594
+      ]
+    },
+    "E5-E3": {
+      "delta": 2.214561682858971,
+      "ci95": [
+        0.0447271773785432,
+        4.544281528340078
+      ],
+      "gained": 109,
+      "lost": 73,
+      "gained_examples": [
+        482,
+        507,
+        829,
+        911,
+        1088,
+        1192,
+        1195,
+        1222,
+        1273,
+        1594
+      ],
+      "lost_examples": [
+        89,
+        549,
+        788,
+        1021,
+        1460,
+        1671,
+        1923,
+        2178,
+        2306,
+        2820
+      ]
+    },
+    "E6-E3": {
+      "delta": 3.0483048447470793,
+      "ci95": [
+        0.7586817244433197,
+        5.3792142193825905
+      ],
+      "gained": 148,
+      "lost": 101,
+      "gained_examples": [
+        482,
+        507,
+        911,
+        1217,
+        1222,
+        1236,
+        1597,
+        1725,
+        1773,
+        1779
+      ],
+      "lost_examples": [
+        321,
+        397,
+        545,
+        549,
+        1021,
+        1275,
+        1460,
+        1783,
+        2342,
+        2353
+      ]
+    },
+    "E6-E4": {
+      "delta": 6.968278549827673,
+      "ci95": [
+        4.246730996963563,
+        9.787591778846153
+      ],
+      "gained": 225,
+      "lost": 115,
+      "gained_examples": [
+        10,
+        89,
+        182,
+        291,
+        316,
+        592,
+        600,
+        846,
+        886,
+        1070
+      ],
+      "lost_examples": [
+        629,
+        829,
+        1237,
+        1273,
+        1611,
+        2109,
+        2117,
+        2362,
+        2817,
+        2820
+      ]
+    },
+    "E5-E4": {
+      "delta": 6.1345353879395645,
+      "ci95": [
+        3.31211758097166,
+        9.149383923329957
+      ],
+      "gained": 235,
+      "lost": 136,
+      "gained_examples": [
+        10,
+        182,
+        291,
+        316,
+        321,
+        397,
+        545,
+        592,
+        600,
+        846
+      ],
+      "lost_examples": [
+        629,
+        788,
+        1217,
+        1236,
+        1237,
+        1597,
+        1611,
+        1671,
+        1872,
+        2090
       ]
     }
   }

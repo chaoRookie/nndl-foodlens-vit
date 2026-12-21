@@ -1,0 +1,90 @@
+neutral pairs 32
+PTBTokenizer tokenized 381353 tokens at 2534122.44 tokens per second.
+PTBTokenizer tokenized 35549 tokens at 610834.39 tokens per second.
+{"seen": 320, "seconds": 0.268, "elapsed": 7.62, "peak_mib": 10015, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.750996112823486, 0.0, 2.3322348594665527], [0.0, 0.0, 0.0, 5.614639759063721, 0.0, 2.323744773864746]]}
+{"seen": 640, "seconds": 0.286, "elapsed": 12.88, "peak_mib": 10019, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.242059707641602, 0.0, 2.230971574783325], [0.0, 0.0, 0.0, 5.437912940979004, 0.0, 2.2215752601623535]]}
+{"seen": 960, "seconds": 0.268, "elapsed": 18.43, "peak_mib": 10019, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 7.431819438934326, 0.0, 2.8069684505462646], [0.0, 0.0, 0.0, 7.470336437225342, 0.0, 2.7959237098693848]]}
+{"seen": 1280, "seconds": 0.274, "elapsed": 23.98, "peak_mib": 10054, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.406674385070801, 0.0, 2.6440505981445312], [0.0, 0.0, 0.0, 6.3216776847839355, 0.0, 2.6321096420288086]]}
+{"seen": 1600, "seconds": 0.271, "elapsed": 29.39, "peak_mib": 10054, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.897823810577393, 0.0, 2.421358585357666], [0.0, 0.0, 0.0, 5.765288829803467, 0.0, 2.411769390106201]]}
+{"seen": 1920, "seconds": 0.267, "elapsed": 36.29, "peak_mib": 10054, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.666160583496094, 0.0, 2.2988603115081787], [0.0, 0.0, 0.0, 5.444361209869385, 0.0, 2.289044141769409]]}
+{"seen": 2240, "seconds": 0.262, "elapsed": 41.73, "peak_mib": 10054, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.89586877822876, 0.0, 2.450953960418701], [0.0, 0.0, 0.0, 5.817833423614502, 0.0, 2.4409019947052]]}
+{"seen": 2560, "seconds": 0.278, "elapsed": 47.32, "peak_mib": 10054, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.389135837554932, 0.0, 2.282388687133789], [0.0, 0.0, 0.0, 5.293495178222656, 0.0, 2.274338722229004]]}
+{"seen": 2880, "seconds": 0.278, "elapsed": 52.78, "peak_mib": 10054, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.810211181640625, 0.0, 2.335536003112793], [0.0, 0.0, 0.0, 5.737428188323975, 0.0, 2.3261559009552]]}
+{"seen": 3200, "seconds": 0.279, "elapsed": 58.2, "peak_mib": 10054, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.396595478057861, 0.0, 2.371248245239258], [0.0, 0.0, 0.0, 5.534110069274902, 0.0, 2.3624632358551025]]}
+{"seen": 3520, "seconds": 0.266, "elapsed": 65.29, "peak_mib": 10054, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.1098761558532715, 0.0, 2.41191029548645], [0.0, 0.0, 0.0, 5.7856621742248535, 0.0, 2.401029586791992]]}
+{"seen": 3840, "seconds": 0.275, "elapsed": 70.72, "peak_mib": 10054, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.8887810707092285, 0.0, 2.4112765789031982], [0.0, 0.0, 0.0, 5.7632598876953125, 0.0, 2.4005730152130127]]}
+{"seen": 4160, "seconds": 0.269, "elapsed": 76.08, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.873424530029297, 0.0, 2.2801995277404785], [0.0, 0.0, 0.0, 5.349304676055908, 0.0, 2.2720043659210205]]}
+{"seen": 4480, "seconds": 0.286, "elapsed": 81.55, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.139640808105469, 0.0, 2.1575777530670166], [0.0, 0.0, 0.0, 5.082912921905518, 0.0, 2.148641347885132]]}
+{"seen": 4800, "seconds": 0.268, "elapsed": 87.01, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.652318000793457, 0.0, 2.565798759460449], [0.0, 0.0, 0.0, 6.565688610076904, 0.0, 2.5547845363616943]]}
+{"seen": 5120, "seconds": 0.272, "elapsed": 94.15, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.659996032714844, 0.0, 2.2671408653259277], [0.0, 0.0, 0.0, 5.4893574714660645, 0.0, 2.2579400539398193]]}
+{"seen": 5440, "seconds": 0.276, "elapsed": 99.64, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.238632678985596, 0.0, 2.4511468410491943], [0.0, 0.0, 0.0, 6.308627128601074, 0.0, 2.4409284591674805]]}
+{"seen": 5760, "seconds": 0.274, "elapsed": 105.09, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.199963569641113, 0.0, 2.2980401515960693], [0.0, 0.0, 0.0, 5.112261772155762, 0.0, 2.289562225341797]]}
+{"seen": 6080, "seconds": 0.279, "elapsed": 110.56, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 7.376223564147949, 0.0, 2.810375452041626], [0.0, 0.0, 0.0, 7.444244384765625, 0.0, 2.799922466278076]]}
+{"seen": 6400, "seconds": 0.273, "elapsed": 116.03, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.36616849899292, 0.0, 2.4631216526031494], [0.0, 0.0, 0.0, 6.201686382293701, 0.0, 2.453361988067627]]}
+{"seen": 6720, "seconds": 0.276, "elapsed": 123.21, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.347222328186035, 0.0, 2.407461643218994], [0.0, 0.0, 0.0, 6.289562225341797, 0.0, 2.395515203475952]]}
+{"seen": 7040, "seconds": 0.271, "elapsed": 128.7, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.2406134605407715, 0.0, 2.2978553771972656], [0.0, 0.0, 0.0, 6.265132904052734, 0.0, 2.2873940467834473]]}
+{"seen": 7360, "seconds": 0.284, "elapsed": 134.21, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.938572883605957, 0.0, 2.274165630340576], [0.0, 0.0, 0.0, 5.748661518096924, 0.0, 2.265612840652466]]}
+{"seen": 7680, "seconds": 0.277, "elapsed": 139.66, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.555814266204834, 0.0, 2.3829033374786377], [0.0, 0.0, 0.0, 5.756715774536133, 0.0, 2.37395977973938]]}
+{"seen": 8000, "seconds": 0.284, "elapsed": 145.22, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.789865493774414, 0.0, 2.3637261390686035], [0.0, 0.0, 0.0, 5.719653606414795, 0.0, 2.354048252105713]]}
+{"seen": 8320, "seconds": 0.274, "elapsed": 152.38, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.651235580444336, 0.0, 2.3424301147460938], [0.0, 0.0, 0.0, 5.651156902313232, 0.0, 2.3327786922454834]]}
+{"seen": 8640, "seconds": 0.269, "elapsed": 157.87, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.605025768280029, 0.0, 2.2996838092803955], [0.0, 0.0, 0.0, 5.542476177215576, 0.0, 2.2906436920166016]]}
+{"seen": 8960, "seconds": 0.276, "elapsed": 163.33, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.279440402984619, 0.0, 2.4173367023468018], [0.0, 0.0, 0.0, 6.127180576324463, 0.0, 2.405799150466919]]}
+{"seen": 9280, "seconds": 0.269, "elapsed": 168.79, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.968803882598877, 0.0, 2.353604316711426], [0.0, 0.0, 0.0, 5.928778648376465, 0.0, 2.344243049621582]]}
+{"seen": 9600, "seconds": 0.278, "elapsed": 174.19, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.977619171142578, 0.0, 2.0949418544769287], [0.0, 0.0, 0.0, 5.849510669708252, 0.0, 2.0863895416259766]]}
+{"seen": 9920, "seconds": 0.275, "elapsed": 181.13, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.058104038238525, 0.0, 2.3627665042877197], [0.0, 0.0, 0.0, 6.024024486541748, 0.0, 2.354032516479492]]}
+/home/feifei/foodlens-env/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0.
+  warnings.warn(str(msg))
+{"seen": 10240, "seconds": 0.279, "elapsed": 186.64, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.690117835998535, 0.0, 2.371838092803955], [0.0, 0.0, 0.0, 6.598668575286865, 0.0, 2.3605868816375732]]}
+{"seen": 10560, "seconds": 0.272, "elapsed": 192.14, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.3106794357299805, 0.0, 2.6115832328796387], [0.0, 0.0, 0.0, 6.259195327758789, 0.0, 2.6003990173339844]]}
+{"seen": 10880, "seconds": 0.27, "elapsed": 197.61, "peak_mib": 10124, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.005825996398926, 0.0, 2.452122688293457], [0.0, 0.0, 0.0, 6.065852642059326, 0.0, 2.441694736480713]]}
+{"seen": 11200, "seconds": 0.27, "elapsed": 203.1, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.990702152252197, 0.0, 2.320087432861328], [0.0, 0.0, 0.0, 5.849598407745361, 0.0, 2.3088130950927734]]}
+{"seen": 11520, "seconds": 0.265, "elapsed": 210.28, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 7.404074668884277, 0.0, 2.5691564083099365], [0.0, 0.0, 0.0, 7.354028224945068, 0.0, 2.558312177658081]]}
+{"seen": 11840, "seconds": 0.284, "elapsed": 215.82, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.864537239074707, 0.0, 2.464611530303955], [0.0, 0.0, 0.0, 5.784927845001221, 0.0, 2.454275369644165]]}
+{"seen": 12160, "seconds": 0.277, "elapsed": 221.32, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.9155073165893555, 0.0, 2.4031498432159424], [0.0, 0.0, 0.0, 6.077434539794922, 0.0, 2.392997980117798]]}
+{"seen": 12480, "seconds": 0.259, "elapsed": 226.71, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.963700294494629, 0.0, 2.4215474128723145], [0.0, 0.0, 0.0, 5.844658374786377, 0.0, 2.410336971282959]]}
+{"seen": 12800, "seconds": 0.273, "elapsed": 232.12, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.191112041473389, 0.0, 2.329162836074829], [0.0, 0.0, 0.0, 6.360537052154541, 0.0, 2.3185079097747803]]}
+/home/feifei/foodlens-env/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 0.
+  warnings.warn(str(msg))
+{"seen": 13120, "seconds": 0.271, "elapsed": 239.21, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.519318580627441, 0.0, 2.1806867122650146], [0.0, 0.0, 0.0, 5.476861000061035, 0.0, 2.170278310775757]]}
+{"seen": 13440, "seconds": 0.269, "elapsed": 244.65, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.815186023712158, 0.0, 2.3092312812805176], [0.0, 0.0, 0.0, 5.741637229919434, 0.0, 2.2993204593658447]]}
+{"seen": 13760, "seconds": 0.283, "elapsed": 250.1, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.443501949310303, 0.0, 2.104822874069214], [0.0, 0.0, 0.0, 5.306293487548828, 0.0, 2.0963995456695557]]}
+{"seen": 14080, "seconds": 0.27, "elapsed": 255.62, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.512240886688232, 0.0, 2.1030983924865723], [0.0, 0.0, 0.0, 5.493940353393555, 0.0, 2.0933098793029785]]}
+{"seen": 14400, "seconds": 0.28, "elapsed": 261.13, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.937155723571777, 0.0, 2.273088216781616], [0.0, 0.0, 0.0, 5.907248020172119, 0.0, 2.2638778686523438]]}
+{"seen": 14720, "seconds": 0.271, "elapsed": 268.24, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.374943733215332, 0.0, 2.3315811157226562], [0.0, 0.0, 0.0, 5.315594673156738, 0.0, 2.3217713832855225]]}
+{"seen": 15040, "seconds": 0.273, "elapsed": 273.84, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.166252136230469, 0.0, 2.2917091846466064], [0.0, 0.0, 0.0, 6.096442222595215, 0.0, 2.2813315391540527]]}
+{"seen": 15360, "seconds": 0.276, "elapsed": 279.42, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.326857089996338, 0.0, 2.2468583583831787], [0.0, 0.0, 0.0, 5.250524997711182, 0.0, 2.237339735031128]]}
+{"seen": 15680, "seconds": 0.269, "elapsed": 284.92, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.094520092010498, 0.0, 2.1670191287994385], [0.0, 0.0, 0.0, 6.359349250793457, 0.0, 2.1573450565338135]]}
+{"seen": 16000, "seconds": 0.282, "elapsed": 290.41, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.983305931091309, 0.0, 2.3084678649902344], [0.0, 0.0, 0.0, 5.793863773345947, 0.0, 2.297318935394287]]}
+{"seen": 16320, "seconds": 0.246, "elapsed": 297.48, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.308133125305176, 0.0, 2.1245009899139404], [0.0, 0.0, 0.0, 6.324347496032715, 0.0, 2.1151912212371826]]}
+{"seen": 16640, "seconds": 0.279, "elapsed": 302.82, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.704205513000488, 0.0, 2.4243669509887695], [0.0, 0.0, 0.0, 6.668231964111328, 0.0, 2.4139251708984375]]}
+{"seen": 16960, "seconds": 0.275, "elapsed": 308.35, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.002780437469482, 0.0, 2.2024078369140625], [0.0, 0.0, 0.0, 5.9434051513671875, 0.0, 2.192352771759033]]}
+{"seen": 17280, "seconds": 0.272, "elapsed": 313.84, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 6.095800876617432, 0.0, 2.2643513679504395], [0.0, 0.0, 0.0, 7.284832000732422, 0.0, 2.2535927295684814]]}
+{"seen": 17600, "seconds": 0.276, "elapsed": 319.34, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.675620079040527, 0.0, 2.3495497703552246], [0.0, 0.0, 0.0, 5.6201934814453125, 0.0, 2.3391382694244385]]}
+{"seen": 17775, "seconds": 0.259, "elapsed": 324.1, "peak_mib": 10131, "cider": null, "correct": 0, "wrong": 0, "updates": [[0.0, 0.0, 0.0, 5.924193382263184, 0.0, 2.1812291145324707], [0.0, 0.0, 0.0, 5.84738826751709, 0.0, 2.1715917587280273]]}
+checkpoint verified 17775
+/home/feifei/foodlens-env/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+PTBTokenizer tokenized 42495 tokens at 638880.60 tokens per second.
+PTBTokenizer tokenized 34310 tokens at 566110.50 tokens per second.
+{'testlen': 32335, 'reflen': 37003, 'guess': [32335, 30359, 28383, 26407], 'correct': [13623, 4084, 1470, 515]}
+ratio: 0.8738480663729733
+Parsing reference captions
+Initiating Stanford parsing pipeline
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator tokenize
+[main] INFO edu.stanford.nlp.pipeline.TokenizerAnnotator - TokenizerAnnotator: No tokenizer type provided. Defaulting to PTBTokenizer.
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ssplit
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator parse
+[main] INFO edu.stanford.nlp.parser.common.ParserGrammar - Loading parser from serialized file edu/stanford/nlp/models/lexparser/englishPCFG.ser.gz ...
+done [0.2 sec].
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator lemma
+[main] INFO edu.stanford.nlp.pipeline.StanfordCoreNLP - Adding annotator ner
+Loading classifier from edu/stanford/nlp/models/ner/english.all.3class.distsim.crf.ser.gz ... done [0.6 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.muc.7class.distsim.crf.ser.gz ... done [0.3 sec].
+Loading classifier from edu/stanford/nlp/models/ner/english.conll.4class.distsim.crf.ser.gz ... done [0.4 sec].
+Threads( StanfordCoreNLP ) [28.632 seconds]
+Parsing test captions
+Threads( StanfordCoreNLP ) [17.291 seconds]
+Warning: Nashorn engine is planned to be removed from a future JDK release
+SPICE evaluation took: 50.38 s
+fatal: not a git repository (or any of the parent directories): .git
+{'BLEU@1': 36.4673, 'BLEU@2': 20.6064, 'BLEU@3': 12.3934, 'BLEU@4': 7.529, 'ROUGE-L': 31.1924, 'METEOR': 14.9607, 'CIDEr-D': 71.1772, 'SPICE': 19.3404}

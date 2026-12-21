@@ -1,0 +1,97 @@
+{
+  "E1a": {
+    "groups": {
+      "mixed": 15684,
+      "no_positive": 5807,
+      "all_neutral": 1761,
+      "all_positive": 324,
+      "all_negative": 6
+    },
+    "images": 17775,
+    "updates": 2222,
+    "seconds": 741.2,
+    "peak_mib": 14214,
+    "last_kl": 0.45912882685661316,
+    "max_grad_norm": 8.428915977478027
+  },
+  "E1b": {
+    "groups": {
+      "mixed": 13812,
+      "no_positive": 5252,
+      "all_neutral": 3585,
+      "all_positive": 377,
+      "all_negative": 1
+    },
+    "images": 17775,
+    "updates": 2222,
+    "seconds": 746.26,
+    "peak_mib": 14215,
+    "last_kl": 0.5606963634490967,
+    "max_grad_norm": 16.942462921142578
+  },
+  "E2": {
+    "groups": {
+      "mixed": 13750,
+      "no_positive": 5463,
+      "all_neutral": 3664,
+      "all_positive": 361
+    },
+    "images": 17775,
+    "updates": 2222,
+    "seconds": 750.45,
+    "peak_mib": 14226,
+    "last_kl": 0.46031370759010315,
+    "max_grad_norm": 16.320049285888672
+  },
+  "E3": {
+    "groups": {},
+    "images": 17775,
+    "updates": 2222,
+    "seconds": 324.1,
+    "peak_mib": 10131,
+    "last_kl": null,
+    "max_grad_norm": 25.387165069580078
+  },
+  "E4": {
+    "groups": {
+      "negative": 29015,
+      "positive": 6524,
+      "tie": 11
+    },
+    "images": 17775,
+    "updates": 2222,
+    "seconds": 757.53,
+    "peak_mib": 10012,
+    "last_kl": null,
+    "max_grad_norm": 3268.523193359375
+  },
+  "E5": {
+    "groups": {
+      "mixed": 15174,
+      "no_positive": 5917,
+      "all_neutral": 2478,
+      "all_positive": 123
+    },
+    "images": 17775,
+    "updates": 2222,
+    "seconds": 815.25,
+    "peak_mib": 14481,
+    "last_kl": 0.12763994932174683,
+    "max_grad_norm": 7.600183963775635
+  },
+  "E6": {
+    "groups": {
+      "mixed": 15200,
+      "no_positive": 5920,
+      "all_neutral": 2456,
+      "all_positive": 117,
+      "all_negative": 2
+    },
+    "images": 17775,
+    "updates": 2222,
+    "seconds": 851.96,
+    "peak_mib": 14487,
+    "last_kl": 0.13428984582424164,
+    "max_grad_norm": 11.181511878967285
+  }
+}

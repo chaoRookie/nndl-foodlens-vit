@@ -173,3 +173,18 @@ def test_second_audit(tmp_path):
         _,result=audit(tmp_path/mode,[42])
         assert result["last_kl"] is None
         assert result["groups"]==({} if mode=="E3" else {"positive":1,"negative":1})
+
+
+def test_new_blind(tmp_path):
+    import csv
+    from grpo.review import FIELDS,EXTRA,tally
+    modes=("E0",)+EXTRA
+    path=tmp_path/"blind.csv"
+    with path.open("w") as f:
+        w=csv.writer(f)
+        w.writerow(FIELDS)
+        for i,pos in enumerate("ABCDE"):
+            w.writerow(["photo",pos,"dish","未知",0,0,"否","否","否",i+1,""])
+    r=tally(path,{"photo":{"models":modes,"index":1}},{m:{1:{"prediction":"dish"}} for m in modes})
+    assert r["pairs"]["E6-E4"]["负"]==1
+    assert "E1a-E0" not in r["pairs"]

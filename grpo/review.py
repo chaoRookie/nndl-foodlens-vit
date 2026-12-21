@@ -79,8 +79,15 @@ def pack(data, selection, root, dest):
         raise ValueError("expected 100 distinct categories")
     if dest.exists():
         raise FileExistsError(dest)
-    table = pq.read_table(sorted(root.glob("train-*.parquet")), columns=["image","caption","cat"]).take(selection)
-    images = table.to_pylist()
+    offset = 0
+    selected = {}
+    for part in sorted(root.glob("train-*.parquet")):
+        table = pq.read_table(part, columns=["image","caption","cat"])
+        for idx in selection:
+            if offset <= idx < offset + len(table):
+                selected[idx] = table.slice(idx - offset, 1).to_pylist()[0]
+        offset += len(table)
+    images = [selected[i] for i in selection]
     for i,row in zip(selection,images,strict=True):
         if row["caption"] != data["E0"][i]["ground_truth"] or row["cat"].lower() != data["E0"][i]["category"]:
             raise ValueError(i)
@@ -173,6 +180,8 @@ def main():
             stats["within_two_points"] = stats["delta"] >= -2
     (root/"summary.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     if args.parquet:
+        if set(data) != set(MODELS):
+            raise ValueError("missing candidate predictions")
         key = pack(data,json.loads((root/"selection.json").read_text()),args.parquet,root/"blind")
         (root/"key.json").write_text(json.dumps(key))
     if args.ratings:

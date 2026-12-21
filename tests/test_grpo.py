@@ -159,3 +159,17 @@ def test_mixed():
     assert combined("E6",1,2,3)==pytest.approx(1.5)
     combined("E6",ce*0,ce,cls).backward()
     assert all(any(t.grad is not None for t in component.parameters()) for component in [p.enc,p.dec,p.head])
+
+
+def test_second_audit(tmp_path):
+    import json
+    from grpo.audit import audit
+    for mode,rewards in (("E3",[]),("E4",[1,0,0,1])):
+        dest=tmp_path/mode/"batches"
+        dest.mkdir(parents=True)
+        obj=dict(indices=[42],dish=[0]*len(rewards),sentences=[""]*len(rewards),cider=rewards,
+                 report=dict(seen=1,updates=[[0]*6]*2,elapsed=1,peak_mib=1))
+        (dest/"00001.json").write_text(json.dumps(obj))
+        _,result=audit(tmp_path/mode,[42])
+        assert result["last_kl"] is None
+        assert result["groups"]==({} if mode=="E3" else {"positive":1,"negative":1})

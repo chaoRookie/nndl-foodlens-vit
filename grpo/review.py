@@ -16,6 +16,12 @@ PAIRS = (("E1a", "E0"), ("E1b", "E0"), ("E2", "E0"), ("E1b", "E1a"), ("E2", "E1b
 FIELDS = ("图号", "位置", "描述", "主菜", "可见配菜数", "说对配菜数", "虚构", "重复", "语病", "排名", "理由")
 
 
+EXTRA = ("E3","E4","E5","E6")
+COMPARISONS = PAIRS + tuple((name,"E0") for name in EXTRA) + (
+    ("E1a","E3"),("E4","E3"),("E1a","E4"),("E5","E1b"),("E6","E2"),("E6","E5"),("E5","E3"),("E6","E3")
+)
+
+
 def read(folder):
     rows = list(map(json.loads, (folder / "predictions.jsonl").read_text().splitlines()))
     data = {row["index"]: row for row in rows}
@@ -70,7 +76,7 @@ def summarize(data, ids):
     check(data,ids)
     ordered = {m:[rows[i] for i in ids] for m,rows in data.items()}
     return dict(models={m:describe(rows) for m,rows in ordered.items()},
-                pairs={f"{m}-{b}":compare(ordered[m],ordered[b]) for m,b in PAIRS if m in ordered and b in ordered})
+                pairs={f"{m}-{b}":compare(ordered[m],ordered[b]) for m,b in COMPARISONS if m in ordered and b in ordered})
 
 
 def pack(data, selection, root, dest):
@@ -161,7 +167,7 @@ def main():
     args = parser.parse_args()
     root = args.results
     data = {"E0":read(args.base)}
-    data.update({m:read(root/m) for m in MODELS[1:] if (root/m/"predictions.jsonl").exists()})
+    data.update({m:read(root/m) for m in MODELS[1:]+EXTRA if (root/m/"predictions.jsonl").exists()})
     ids = json.loads(Path("artifacts/split.json").read_text())["val_indices"]
     report = summarize(data,ids)
     for mode,info in report["models"].items():
@@ -180,7 +186,7 @@ def main():
             stats["within_two_points"] = stats["delta"] >= -2
     (root/"summary.json").write_text(json.dumps(report,ensure_ascii=False,indent=2))
     if args.parquet:
-        if set(data) != set(MODELS):
+        if not set(MODELS).issubset(data):
             raise ValueError("missing candidate predictions")
         key = pack(data,json.loads((root/"selection.json").read_text()),args.parquet,root/"blind")
         (root/"key.json").write_text(json.dumps(key))

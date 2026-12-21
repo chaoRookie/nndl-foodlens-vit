@@ -188,3 +188,22 @@ def test_new_blind(tmp_path):
     r=tally(path,{"photo":{"models":modes,"index":1}},{m:{1:{"prediction":"dish"}} for m in modes})
     assert r["pairs"]["E6-E4"]["负"]==1
     assert "E1a-E0" not in r["pairs"]
+
+
+def test_finalists(tmp_path):
+    import csv
+    from collections import Counter
+    from grpo.review import FINALISTS,FIELDS,balanced_positions,tally
+    order=balanced_positions(100)
+    assert len(order)==100
+    assert all(set(s)==set(FINALISTS) for s in order)
+    assert all(sorted(Counter(col).values())==[33,33,34] for col in zip(*order))
+    f=tmp_path/"final.csv"
+    with f.open("w") as output:
+        w=csv.writer(output)
+        w.writerow(FIELDS)
+        for i,pos in enumerate("ABC"):
+            w.writerow(["image",pos,"dish","正确",0,0,"否","否","否",i+1,""])
+    results=tally(f,{"image":{"index":1,"models":FINALISTS}},{m:{1:{"prediction":"dish"}} for m in FINALISTS})
+    assert set(results["pairs"])=={"E6-E1a","E1a-E0","E6-E0"}
+    assert results["pairs"]["E6-E1a"]["负"]==1

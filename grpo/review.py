@@ -16,9 +16,10 @@ PAIRS = (("E1a", "E0"), ("E1b", "E0"), ("E2", "E0"), ("E1b", "E1a"), ("E2", "E1b
 FIELDS = ("图号", "位置", "描述", "主菜", "可见配菜数", "说对配菜数", "虚构", "重复", "语病", "排名", "理由")
 
 
+FINALISTS = ("E0","E1a","E6")
 EXTRA = ("E3","E4","E5","E6")
 COMPARISONS = PAIRS + tuple((name,"E0") for name in EXTRA) + (
-    ("E1a","E3"),("E4","E3"),("E1a","E4"),("E5","E1b"),("E6","E2"),("E6","E5"),("E5","E3"),("E6","E3"),("E6","E4"),("E5","E4")
+    ("E1a","E3"),("E4","E3"),("E1a","E4"),("E5","E1b"),("E6","E2"),("E6","E5"),("E5","E3"),("E6","E3"),("E6","E4"),("E5","E4"),("E6","E1a")
 )
 
 
@@ -79,6 +80,17 @@ def summarize(data, ids):
                 pairs={f"{m}-{b}":compare(ordered[m],ordered[b]) for m,b in COMPARISONS if m in ordered and b in ordered})
 
 
+def balanced_positions(count):
+    rng = random.Random(20261223)
+    assignments = []
+    while len(assignments) < count:
+        base = rng.sample(FINALISTS, 3)
+        assignments.extend(base[i:]+base[:i] for i in range(3))
+    assignments = assignments[:count]
+    rng.shuffle(assignments)
+    return assignments
+
+
 def pack(data, selection, root, dest, modes=MODELS):
     import pyarrow.parquet as pq
     if len(selection) != 100 or len({data["E0"][i]["category"] for i in selection}) != 100:
@@ -100,6 +112,7 @@ def pack(data, selection, root, dest, modes=MODELS):
     dest.mkdir(parents=True)
     key = {}
     rng = random.Random(20261221 if modes == MODELS else 20261222)
+    positions = balanced_positions(len(selection)) if modes == FINALISTS else None
     with (dest/"盲评.csv").open("w",encoding="utf-8-sig",newline="") as f:
         out = csv.writer(f)
         out.writerow(FIELDS)
@@ -108,7 +121,7 @@ def pack(data, selection, root, dest, modes=MODELS):
             ext = "png" if blob.startswith(b"\x89PNG") else "jpg"
             filename = f"image_{number:03}.{ext}"
             (dest/filename).write_bytes(blob)
-            models = rng.sample(modes,len(modes))
+            models = positions[number-1] if positions else rng.sample(modes,len(modes))
             key[filename] = dict(index=i,models=models)
             for pos,m in zip("ABCDEFGH",models):
                 out.writerow([filename,pos,data[m][i]["prediction"],*([""]*8)])
@@ -171,10 +184,12 @@ def main():
     parser.add_argument("--results", type=Path, default=Path("results_grpo"))
     parser.add_argument("--parquet", type=Path)
     parser.add_argument("--ratings", type=Path)
-    parser.add_argument("--second",action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--second",action="store_true")
+    group.add_argument("--finalists",action="store_true")
     args = parser.parse_args()
-    modes = ("E0",)+EXTRA if args.second else MODELS
-    suffix = "_second" if args.second else ""
+    modes = FINALISTS if args.finalists else ("E0",)+EXTRA if args.second else MODELS
+    suffix = "_finalists" if args.finalists else "_second" if args.second else ""
     root = args.results
     data = {"E0":read(args.base)}
     data.update({m:read(root/m) for m in MODELS[1:]+EXTRA if (root/m/"predictions.jsonl").exists()})

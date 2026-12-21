@@ -84,3 +84,11 @@ python -m grpo.export --base ../../nndl-foodlens-vit/runs/baseline_ep15/epoch_13
 ```
 
 第二轮盲评及计分使用原命令追加 --second，输入文件为 blind_second/盲评.csv。两轮映射和评分结果独立。两个盲评包的排序只在各自包内有效。
+
+## 最终候选盲评
+
+沿用 selection.json 的 100 张图。E0 为基线，E6 和 E1a 分别作为综合及传统指标候选。匿名位置按种子 20261223 平衡随机分配，排名只在同图内比较。计分时沿用原有方法，增加 --finalists 参数。解盲映射在本地 key_finalists.json。主菜和虚构项目需要真人确认。
+
+```bash
+python -m grpo.review --base results_grpo/E0 --finalists --ratings results_grpo/blind_finalists/盲评.csv
+```

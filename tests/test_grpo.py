@@ -122,3 +122,40 @@ def test_audit(tmp_path):
     assert result["groups"]=={"all_negative":1,"no_positive":1,"mixed":1}
     with pytest.raises(ValueError):
         audit(tmp_path,[10,9])
+
+
+def test_scst_pair():
+    from grpo.policy import scst_loss
+    torch.manual_seed(42)
+    d=TransformerDecoder(12,16,1,2,32).eval()
+    mem=torch.randn(3,4,16)
+    cfg=Config(min_len=1,max_len=9)
+    ids,old,mask=sample(d,mem,cfg,2,True)
+    from decoder import greedy_decode
+    greedy=greedy_decode(d,mem,min_len=1,max_len=9,banned_ids=(0,1,2))
+    for row,expected in zip(ids[1::2],greedy,strict=True):
+        assert row[row>3].tolist()==expected["token_ids"]
+    x=logp(d,mem,ids[::2],mask[::2],cfg)
+    torch.testing.assert_close(x,old[::2],atol=1e-5,rtol=1e-5)
+    x.retain_grad()
+    scst_loss(x,mask[::2],torch.tensor([[1.,0.],[0.,1.],[1.,1.]])).backward()
+    assert x.grad[0,0]<0 and x.grad[1,0]>0 and not x.grad[2].any()
+    assert not x.grad[~mask[::2]].any()
+
+
+def test_mixed():
+    from grpo.policy import combined
+    from train import label_smoothed_cross_entropy
+    p=Policy(ViTEncoder(16,8,embed_dim=16,num_layers=1,num_heads=2),TransformerDecoder(12,16,1,2,32),3,16).eval()
+    imgs=torch.randn(2,3,16,16)
+    labels=torch.tensor([1,0])
+    target=torch.tensor([[2,5,4,3],[2,6,3,0]])
+    cfg=Config()
+    _,cls,ce=p(imgs,None,None,cfg,labels,target)
+    expected=label_smoothed_cross_entropy(p.dec(target[:,:-1],p.enc(imgs)),target[:,1:])
+    torch.testing.assert_close(ce,expected)
+    assert combined("E3",None,ce,cls) is ce
+    assert combined("E5",1,2,3)==pytest.approx(1.2)
+    assert combined("E6",1,2,3)==pytest.approx(1.5)
+    combined("E6",ce*0,ce,cls).backward()
+    assert all(any(t.grad is not None for t in component.parameters()) for component in [p.enc,p.dec,p.head])

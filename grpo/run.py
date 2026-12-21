@@ -10,7 +10,7 @@ from torch.utils.data import DataLoader
 from data import CaptionCollator, CaptionRecords, CaptionTokenizer, FoodCaptionDataset, load_split, seed_everything
 from infer import load_model_from_checkpoint
 from metrics import evaluate_model_on_dataset, generate_dataset_predictions, tokenize_for_eval
-from grpo.policy import Policy, advantages, objective, sample, logp
+from grpo.policy import Policy, advantages, objective, sample, logp, combined, scst_loss
 from grpo.reward import Names, Cider
 
 
@@ -38,7 +38,7 @@ def save(path, data):
 
 def fit(args, folder, net, cfg, rec, indices, classes, tok, rules, scorer):
     device = next(net.parameters()).device
-    reference = copy.deepcopy(net).requires_grad_(False).eval()
+    reference = None if args.mode in ("E3","E4") else copy.deepcopy(net).requires_grad_(False).eval()
     opt = net.optimizer()
     model_path = folder / "state.pt"
     start = 0
@@ -70,22 +70,42 @@ def fit(args, folder, net, cfg, rec, indices, classes, tok, rules, scorer):
             raise RuntimeError("incomplete batch")
         imgs = batch["images"].to(device)
         labels = torch.tensor([classes.index(c) for c in batch["cats"]], device=device)
-        with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
-            ids, old, mask = sample(net.dec, net.enc(imgs), cfg)
-            ref = logp(reference.dec, reference.enc(imgs), ids, mask, cfg)
-        texts = [tok.decode(row) for row in ids.tolist()]
-        scores = [scorer(idx[j // 8], t) for j, t in enumerate(texts)]
-        names = [rules.score(t, rec.cats[idx[j // 8]]) for j, t in enumerate(texts)]
-        cider = torch.tensor(scores, device=device, dtype=torch.float32).reshape(n, 8)
-        dish = torch.tensor(names, device=device).reshape(n, 8)
-        adv = advantages(cider if args.mode == "E1a" else cider + dish)
-        stats = []
+        targets = batch["token_ids"].to(device) if args.mode in ("E3", "E5", "E6") else None
+        stats, texts, scores, names = [], [], [], []
+        ids = mask = None
+        zero = imgs.new_zeros(())
         for step in range(2):
             opt.zero_grad(set_to_none=True)
+            if args.mode != "E3" and (step == 0 or args.mode == "E4"):
+                paired = args.mode == "E4"
+                group = 2 if paired else 8
+                with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
+                    ids, old, mask = sample(net.dec, net.enc(imgs), cfg, group, paired)
+                    if not paired:
+                        ref = logp(reference.dec, reference.enc(imgs), ids, mask, cfg)
+                sentences = [tok.decode(row) for row in ids.tolist()]
+                values = [scorer(idx[j // group], t) for j, t in enumerate(sentences)]
+                ratings = [rules.score(t, rec.cats[idx[j // group]]) for j, t in enumerate(sentences)]
+                texts.extend(sentences)
+                scores.extend(values)
+                names.extend(ratings)
+                cider = torch.tensor(values, device=device, dtype=torch.float32).reshape(n, group)
+                dish = torch.tensor(ratings, device=device).reshape(n, group)
+                if paired:
+                    ids, mask, old = ids[::2], mask[::2], old[::2]
+                else:
+                    adv = advantages(cider if args.mode == "E1a" else cider + dish)
             with torch.autocast("cuda", dtype=torch.bfloat16):
-                current, cls = net(imgs, ids, mask, cfg, labels)
-                pg, kl = objective(current, old, ref, mask, adv)
-                loss = pg + .1 * cls
+                out = net(imgs, ids, mask, cfg, labels, targets)
+                current, cls = out[:2]
+                ce = out[2] if targets is not None else zero
+                if args.mode == "E3":
+                    pg, kl = zero, zero
+                elif args.mode == "E4":
+                    pg, kl = scst_loss(current, mask, cider), zero
+                else:
+                    pg, kl = objective(current, old, ref, mask, adv)
+                loss = combined(args.mode, pg, ce, cls)
             loss.backward()
             norm = torch.nn.utils.clip_grad_norm_(net.parameters(), 1., error_if_nonfinite=True)
             if net.head is not None and seen == 0:
@@ -93,10 +113,10 @@ def fit(args, folder, net, cfg, rec, indices, classes, tok, rules, scorer):
             opt.step()
             if net.head is not None and seen == 0 and torch.equal(before, net.head.weight):
                 raise RuntimeError("head not updated")
-            stats.append([float(v.detach()) for v in (pg, cls, kl, norm, (current - old)[mask].abs().mean())])
+            stats.append([float(v.detach()) for v in (pg, cls, kl, norm, (current - old)[mask].abs().mean() if current is not None else zero, ce)])
         seen += n
         now = time.monotonic()
-        report = dict(seen=seen, seconds=round(now-prev, 3), elapsed=round(now-tick, 2), peak_mib=round(torch.cuda.max_memory_allocated()/2**20), cider=float(cider.mean()), correct=int((dish==1).sum()), wrong=int((dish==-1).sum()), same=int((dish.amax(1)==dish.amin(1)).sum()), updates=stats)
+        report = dict(seen=seen, seconds=round(now-prev, 3), elapsed=round(now-tick, 2), peak_mib=round(torch.cuda.max_memory_allocated()/2**20), cider=sum(scores)/len(scores) if scores else None, correct=names.count(1), wrong=names.count(-1), updates=stats)
         prev = now
         (evidence / f"{seen:05}.json").write_text(json.dumps(dict(report=report, indices=idx, sentences=texts, cider=scores, dish=names), allow_nan=False))
         if args.pilot or seen % 320 == 0 or seen == len(order):
@@ -113,7 +133,7 @@ def fit(args, folder, net, cfg, rec, indices, classes, tok, rules, scorer):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["probe", "E1a", "E1b", "E2"])
+    parser.add_argument("mode", choices=["probe", "E1a", "E1b", "E2", "E3", "E4", "E5", "E6"])
     parser.add_argument("--pilot", action="store_true")
     parser.add_argument("--root", type=Path, default=Path("parquet"))
     parser.add_argument("--base", type=Path, default=Path("../nndl-foodlens-vit/runs/baseline_ep15"))
@@ -143,7 +163,7 @@ def main():
     refs = {i:rec.captions[i] for i in train}
     tokenized, _ = tokenize_for_eval(refs, {i:"a" for i in train})
     scorer = Cider({i:v[0] for i,v in tokenized.items()})
-    model = Policy(enc, dec, len(classes) if args.mode == "E2" else 0).cuda().eval()
+    model = Policy(enc, dec, len(classes) if args.mode in ("E2","E6") else 0).cuda().eval()
     fit(args, folder, model, cfg, rec, train, classes, tok, rules, scorer)
     if not args.pilot:
         torch.cuda.empty_cache()

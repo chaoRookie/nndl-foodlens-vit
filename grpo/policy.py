@@ -17,7 +17,9 @@ def distribution(logits, cfg, offset=0):
 
 
 @torch.no_grad()
-def sample(dec, memory, cfg, group=8):
+def sample(dec, memory, cfg, group=8, paired=False):
+    if paired and group != 2:
+        raise ValueError("SCST requires pairs")
     n = memory.size(0) * group
     kv = [(k.repeat_interleave(group, 0), v.repeat_interleave(group, 0)) for k, v in dec.prepare_cache(memory)]
     token = torch.full((n, 1), cfg.bos_id, device=memory.device, dtype=torch.long)
@@ -28,6 +30,8 @@ def sample(dec, memory, cfg, group=8):
         logits, past = dec.decode_step(token, kv, past, offset=pos)
         logs = distribution(logits, cfg, pos).squeeze(1)
         token = (logs - torch.empty_like(logs).exponential_().log()).argmax(-1, keepdim=True)
+        if paired:
+            token[1::2] = logs[1::2].argmax(-1, keepdim=True)
         valid.append(active)
         ids.append(token)
         probs.append(logs.gather(1, token))
@@ -68,7 +72,28 @@ class Policy(nn.Module):
             groups.append({"params": self.head.parameters(), "lr": 1e-4})
         return torch.optim.AdamW(groups, weight_decay=.01)
 
-    def forward(self, images, ids, mask, cfg, labels):
+    def forward(self, images, ids, mask, cfg, labels, targets=None):
         features = self.enc(images, keep_cls_token=True)
         cls = F.cross_entropy(self.head(features[:, 0]).float(), labels) if self.head is not None else features.new_zeros(())
-        return logp(self.dec, features[:, 1:], ids, mask, cfg), cls
+        memory = features[:, 1:]
+        current = logp(self.dec, memory, ids, mask, cfg) if ids is not None else None
+        if targets is None:
+            return current, cls
+        from train import label_smoothed_cross_entropy
+        ce = label_smoothed_cross_entropy(self.dec(targets[:, :-1], memory), targets[:, 1:], cfg.pad_id, cfg.label_smoothing)
+        return current, cls, ce
+
+
+def scst_loss(current, mask, rewards):
+    delta = rewards[:, 0] - rewards[:, 1]
+    return -(delta.detach() * (current * mask).sum(1)).mean()
+
+
+def combined(mode, policy, ce, cls):
+    if mode == "E3":
+        return ce
+    if mode == "E4":
+        return policy
+    if mode in ("E5", "E6"):
+        return .8 * policy + .2 * ce + (.1 * cls if mode == "E6" else 0)
+    return policy + .1 * cls

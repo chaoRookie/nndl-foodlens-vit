@@ -78,3 +78,32 @@ def test_conflicting_reference():
     r.screen([("some fried chicken", "ayam_goreng")])
     assert r.score("fried chicken", "ayam_goreng") == 0
     assert r.score("fried chicken", "takoyaki") == -1
+
+
+def test_paired():
+    from grpo.review import summarize
+    def records(d):
+        return {i:dict(index=i,category="pie",ground_truth="pie",prediction="a pie",finished=True,metrics_scaled={"CIDEr-D":i+d}) for i in range(4)}
+    data={"E0":records(0),"E1a":records(3)}
+    report=summarize(data,list(range(4)))
+    assert report["pairs"]["E1a-E0"]["ci95"]==[3.,3.]
+    data["E1a"][2]["ground_truth"]="pasta"
+    with pytest.raises(ValueError):
+        summarize(data,list(range(4)))
+
+
+def test_blind(tmp_path):
+    import csv
+    from grpo.review import FIELDS,MODELS,tally
+    key={"image":{"index":123,"models":MODELS}}
+    data={m:{123:{"prediction":"dish"}} for m in MODELS}
+    path=tmp_path/"review.csv"
+    with path.open("w") as f:
+        w=csv.writer(f)
+        w.writerow(FIELDS)
+        for i,pos in enumerate("ABCD"):
+            w.writerow(["image",pos,"dish","正确" if i else "错误",1,1,"否","否","否",4-i,""])
+    assert tally(path,key,data)["pairs"]["E2-E0"]=={"胜":1,"主菜减少":1}
+    path.write_text(path.read_text().replace("dish","fish"))
+    with pytest.raises(ValueError):
+        tally(path,key,data)

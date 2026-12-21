@@ -1,0 +1,310 @@
+{
+  "models": {
+    "E0": {
+      "count": 1976,
+      "unique": 1974,
+      "literal": 817,
+      "adjacent": 61,
+      "trigram": 166,
+      "unfinished": 0,
+      "mean_words": 15.813765182186234,
+      "most_frequent": [
+        [
+          "a plate of di san xian made out of potatoes bell peppers and green peppers",
+          2
+        ],
+        [
+          "a plate of ikan goreng prepared using deep fried fish",
+          2
+        ],
+        [
+          "on the wooden table there is a piece of butter cake with a few small pieces of bread on top and some green onions on the bottom",
+          1
+        ]
+      ],
+      "metrics": {
+        "BLEU@1": 35.5977,
+        "BLEU@2": 20.105,
+        "BLEU@3": 12.2407,
+        "BLEU@4": 7.6215,
+        "ROUGE-L": 31.498,
+        "METEOR": 14.6052,
+        "CIDEr-D": 71.0155,
+        "SPICE": 19.0783
+      },
+      "cider": 71.0154992530188
+    },
+    "E1a": {
+      "count": 1976,
+      "unique": 1971,
+      "literal": 796,
+      "adjacent": 32,
+      "trigram": 513,
+      "unfinished": 0,
+      "mean_words": 17.434716599190285,
+      "most_frequent": [
+        [
+          "a piece of tourtiere with a fork on a white plate",
+          2
+        ],
+        [
+          "a plate of di san xian made with potatoes green peppers and red peppers and green peppers",
+          2
+        ],
+        [
+          "a plate of francesinha with a fried egg and a piece of tomato sauce on top",
+          2
+        ]
+      ],
+      "metrics": {
+        "BLEU@1": 39.2346,
+        "BLEU@2": 22.8771,
+        "BLEU@3": 14.0834,
+        "BLEU@4": 8.7717,
+        "ROUGE-L": 33.1637,
+        "METEOR": 15.5583,
+        "CIDEr-D": 78.5307,
+        "SPICE": 20.076
+      },
+      "cider": 78.53071647842745
+    },
+    "E1b": {
+      "count": 1976,
+      "unique": 1974,
+      "literal": 911,
+      "adjacent": 26,
+      "trigram": 379,
+      "unfinished": 0,
+      "mean_words": 16.108805668016196,
+      "most_frequent": [
+        [
+          "a plate of tomato bredie made of some chunks of chicken and tomato sauce",
+          2
+        ],
+        [
+          "a plate of di san xian made of potatoes and green peppers and green peppers",
+          2
+        ],
+        [
+          "a plate of bruschetta and carrots on top of bread on top of a piece of bread",
+          1
+        ]
+      ],
+      "metrics": {
+        "BLEU@1": 36.0324,
+        "BLEU@2": 20.2118,
+        "BLEU@3": 12.0651,
+        "BLEU@4": 7.2334,
+        "ROUGE-L": 31.2479,
+        "METEOR": 14.7158,
+        "CIDEr-D": 72.3053,
+        "SPICE": 19.3767
+      },
+      "cider": 72.30533065468266
+    },
+    "E2": {
+      "count": 1976,
+      "unique": 1974,
+      "literal": 926,
+      "adjacent": 69,
+      "trigram": 519,
+      "unfinished": 0,
+      "mean_words": 16.691295546558706,
+      "most_frequent": [
+        [
+          "a plate of golden chicken nuggets and a small bowl of tomato sauce on the side",
+          2
+        ],
+        [
+          "a bowl of fish soup made of fish and chopped green onions served in a white bowl",
+          2
+        ],
+        [
+          "a piece of bread on the top of a piece of bread on the top and some small pieces of bread on the top",
+          1
+        ]
+      ],
+      "metrics": {
+        "BLEU@1": 37.1648,
+        "BLEU@2": 21.2555,
+        "BLEU@3": 12.938,
+        "BLEU@4": 7.8796,
+        "ROUGE-L": 31.5426,
+        "METEOR": 14.949,
+        "CIDEr-D": 73.1908,
+        "SPICE": 19.7162
+      },
+      "cider": 73.19077478134558
+    }
+  },
+  "pairs": {
+    "E1a-E0": {
+      "delta": 7.515217225408648,
+      "ci95": [
+        4.604461060222672,
+        10.508904614119432
+      ],
+      "gained": 142,
+      "lost": 163,
+      "gained_examples": [
+        545,
+        600,
+        629,
+        798,
+        911,
+        1217,
+        1222,
+        1319,
+        1594,
+        1597
+      ],
+      "lost_examples": [
+        291,
+        316,
+        723,
+        752,
+        820,
+        829,
+        886,
+        1003,
+        1021,
+        1188
+      ],
+      "within_two_points": true
+    },
+    "E1b-E0": {
+      "delta": 1.2898314016638608,
+      "ci95": [
+        -1.607985358046558,
+        4.0730848962550565
+      ],
+      "gained": 212,
+      "lost": 118,
+      "gained_examples": [
+        549,
+        592,
+        600,
+        629,
+        688,
+        773,
+        818,
+        911,
+        1070,
+        1088
+      ],
+      "lost_examples": [
+        10,
+        321,
+        723,
+        752,
+        1170,
+        1188,
+        1192,
+        1273,
+        1350,
+        1829
+      ],
+      "within_two_points": true
+    },
+    "E2-E0": {
+      "delta": 2.175275528326779,
+      "ci95": [
+        -0.6521685387145747,
+        5.235080754048583
+      ],
+      "gained": 232,
+      "lost": 123,
+      "gained_examples": [
+        56,
+        134,
+        318,
+        600,
+        688,
+        702,
+        798,
+        818,
+        911,
+        946
+      ],
+      "lost_examples": [
+        321,
+        560,
+        723,
+        829,
+        1192,
+        1267,
+        1272,
+        1273,
+        1350,
+        1789
+      ],
+      "within_two_points": true
+    },
+    "E1b-E1a": {
+      "delta": -6.225385823744787,
+      "ci95": [
+        -8.767876613107287,
+        -3.8179363398279365
+      ],
+      "gained": 203,
+      "lost": 88,
+      "gained_examples": [
+        291,
+        316,
+        549,
+        592,
+        688,
+        773,
+        818,
+        820,
+        829,
+        886
+      ],
+      "lost_examples": [
+        10,
+        321,
+        545,
+        798,
+        1170,
+        1192,
+        1319,
+        1829,
+        2011,
+        2034
+      ]
+    },
+    "E2-E1b": {
+      "delta": 0.885444126662918,
+      "ci95": [
+        -1.4077939347165989,
+        3.3851046305667993
+      ],
+      "gained": 139,
+      "lost": 124,
+      "gained_examples": [
+        10,
+        56,
+        134,
+        318,
+        702,
+        752,
+        798,
+        946,
+        1170,
+        1188
+      ],
+      "lost_examples": [
+        549,
+        560,
+        592,
+        629,
+        773,
+        829,
+        1070,
+        1237,
+        1267,
+        1272
+      ]
+    }
+  }
+}

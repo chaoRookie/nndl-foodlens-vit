@@ -17,3 +17,7 @@ logs/
 *.log
 .DS_Store
 .pytest_cache/
+results_grpo/blind/
+results_grpo/key.json
+results_grpo/*.zip
+results_grpo/human.json

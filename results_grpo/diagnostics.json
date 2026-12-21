@@ -1,0 +1,210 @@
+{
+  "10": {
+    "tokens": 44793,
+    "nll": 2.7741167993647515,
+    "uniform": 9.961297974371345,
+    "smoothed": 3.492834916865411,
+    "mean_target_probability": 0.31230210039042006,
+    "accuracy": 0.4444890942781238
+  },
+  "13": {
+    "tokens": 44793,
+    "nll": 2.8281122323931402,
+    "uniform": 10.149115207842359,
+    "smoothed": 3.5602125299380623,
+    "mean_target_probability": 0.33163271398912425,
+    "accuracy": 0.4444667693612841
+  },
+  "E0_3": {
+    "count": 1976,
+    "unique": 1974,
+    "literal": 820,
+    "adjacent": 63,
+    "trigram": 0,
+    "unfinished": 0,
+    "mean_words": 15.693825910931174,
+    "most_frequent": [
+      [
+        "a plate of di san xian made out of potatoes bell peppers and green peppers",
+        2
+      ],
+      [
+        "a plate of ikan goreng prepared using deep fried fish",
+        2
+      ],
+      [
+        "on the wooden table there is a piece of butter cake with a few small pieces of bread on top and some green onions on the bottom",
+        1
+      ]
+    ],
+    "cider": 71.63334842819296
+  },
+  "E0_4": {
+    "count": 1976,
+    "unique": 1974,
+    "literal": 815,
+    "adjacent": 64,
+    "trigram": 111,
+    "unfinished": 0,
+    "mean_words": 15.753542510121457,
+    "most_frequent": [
+      [
+        "a plate of di san xian made out of potatoes bell peppers and green peppers",
+        2
+      ],
+      [
+        "a plate of ikan goreng prepared using deep fried fish",
+        2
+      ],
+      [
+        "on the wooden table there is a piece of butter cake with a few small pieces of bread on top and some green onions on the bottom",
+        1
+      ]
+    ],
+    "cider": 71.34093778633226
+  },
+  "E1a_3": {
+    "count": 1976,
+    "unique": 1972,
+    "literal": 792,
+    "adjacent": 31,
+    "trigram": 0,
+    "unfinished": 0,
+    "mean_words": 17.317307692307693,
+    "most_frequent": [
+      [
+        "a piece of tourtiere with a fork on a white plate",
+        2
+      ],
+      [
+        "a plate of di san xian made with potatoes green peppers and red peppers and green peppers",
+        2
+      ],
+      [
+        "a white plate of pork knuckles and ginger stew with chopped green onions on top",
+        2
+      ]
+    ],
+    "cider": 80.08155366848503
+  },
+  "E1a_4": {
+    "count": 1976,
+    "unique": 1971,
+    "literal": 793,
+    "adjacent": 31,
+    "trigram": 403,
+    "unfinished": 0,
+    "mean_words": 17.37753036437247,
+    "most_frequent": [
+      [
+        "a piece of tourtiere with a fork on a white plate",
+        2
+      ],
+      [
+        "a plate of di san xian made with potatoes green peppers and red peppers and green peppers",
+        2
+      ],
+      [
+        "a white plate of pork knuckles and ginger stew with chopped green onions on top",
+        2
+      ]
+    ],
+    "cider": 79.17791068596539
+  },
+  "E1b_3": {
+    "count": 1976,
+    "unique": 1975,
+    "literal": 908,
+    "adjacent": 29,
+    "trigram": 0,
+    "unfinished": 0,
+    "mean_words": 16.00657894736842,
+    "most_frequent": [
+      [
+        "a plate of tomato bredie made of some chunks of chicken and tomato sauce",
+        2
+      ],
+      [
+        "a plate of bruschetta and carrots on top of bread topped with chopped green onion",
+        1
+      ],
+      [
+        "a piece of fried apple crisp and red bacon on top served on a wooden table",
+        1
+      ]
+    ],
+    "cider": 73.86155396060028
+  },
+  "E1b_4": {
+    "count": 1976,
+    "unique": 1974,
+    "literal": 913,
+    "adjacent": 31,
+    "trigram": 275,
+    "unfinished": 0,
+    "mean_words": 16.06022267206478,
+    "most_frequent": [
+      [
+        "a plate of tomato bredie made of some chunks of chicken and tomato sauce",
+        2
+      ],
+      [
+        "a plate of di san xian made of potatoes and green peppers and green peppers",
+        2
+      ],
+      [
+        "a plate of bruschetta and carrots on top of bread on top of a piece of bread",
+        1
+      ]
+    ],
+    "cider": 73.81482724354943
+  },
+  "E2_3": {
+    "count": 1976,
+    "unique": 1973,
+    "literal": 928,
+    "adjacent": 86,
+    "trigram": 0,
+    "unfinished": 0,
+    "mean_words": 16.55263157894737,
+    "most_frequent": [
+      [
+        "a plate of golden chicken nuggets and a small bowl of tomato sauce on the side",
+        2
+      ],
+      [
+        "a plate of di san xian made of potatoes green peppers and green peppers",
+        2
+      ],
+      [
+        "a bowl of fish soup made of fish and chopped green onions served in a white bowl",
+        2
+      ]
+    ],
+    "cider": 75.79240938568402
+  },
+  "E2_4": {
+    "count": 1976,
+    "unique": 1973,
+    "literal": 927,
+    "adjacent": 75,
+    "trigram": 394,
+    "unfinished": 0,
+    "mean_words": 16.641194331983804,
+    "most_frequent": [
+      [
+        "a plate of golden chicken nuggets and a small bowl of tomato sauce on the side",
+        2
+      ],
+      [
+        "a plate of di san xian made of potatoes green peppers and green peppers",
+        2
+      ],
+      [
+        "a bowl of fish soup made of fish and chopped green onions served in a white bowl",
+        2
+      ]
+    ],
+    "cider": 74.82379151092344
+  }
+}

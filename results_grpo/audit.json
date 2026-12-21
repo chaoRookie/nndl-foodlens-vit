@@ -1,0 +1,46 @@
+{
+  "E1a": {
+    "groups": {
+      "mixed": 15684,
+      "no_positive": 5807,
+      "all_neutral": 1761,
+      "all_positive": 324,
+      "all_negative": 6
+    },
+    "images": 17775,
+    "updates": 2222,
+    "seconds": 741.2,
+    "peak_mib": 14214,
+    "last_kl": 0.45912882685661316,
+    "max_grad_norm": 8.428915977478027
+  },
+  "E1b": {
+    "groups": {
+      "mixed": 13812,
+      "no_positive": 5252,
+      "all_neutral": 3585,
+      "all_positive": 377,
+      "all_negative": 1
+    },
+    "images": 17775,
+    "updates": 2222,
+    "seconds": 746.26,
+    "peak_mib": 14215,
+    "last_kl": 0.5606963634490967,
+    "max_grad_norm": 16.942462921142578
+  },
+  "E2": {
+    "groups": {
+      "mixed": 13750,
+      "no_positive": 5463,
+      "all_neutral": 3664,
+      "all_positive": 361
+    },
+    "images": 17775,
+    "updates": 2222,
+    "seconds": 750.45,
+    "peak_mib": 14226,
+    "last_kl": 0.46031370759010315,
+    "max_grad_norm": 16.320049285888672
+  }
+}

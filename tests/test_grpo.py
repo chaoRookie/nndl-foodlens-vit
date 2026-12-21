@@ -107,3 +107,18 @@ def test_blind(tmp_path):
     path.write_text(path.read_text().replace("dish","fish"))
     with pytest.raises(ValueError):
         tally(path,key,data)
+
+
+def test_audit(tmp_path):
+    import json
+    from grpo.audit import audit
+    dest = tmp_path/"batches"
+    dest.mkdir()
+    payload=dict(indices=[9,10],dish=[-1]*8+[0]*7+[1],sentences=[""]*16,cider=[0]*16,
+                 report=dict(seen=2,updates=[[0]*5]*2,elapsed=1,peak_mib=42))
+    (dest/"00002.json").write_text(json.dumps(payload))
+    ids,result=audit(tmp_path)
+    assert ids==[9,10]
+    assert result["groups"]=={"all_negative":1,"no_positive":1,"mixed":1}
+    with pytest.raises(ValueError):
+        audit(tmp_path,[10,9])

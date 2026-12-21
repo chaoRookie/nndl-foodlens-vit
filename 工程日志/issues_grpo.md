@@ -216,3 +216,18 @@
 **发现与复核**　Pillow 报 Corrupt EXIF data，提示读取元数据时预期 4 字节却读到 0。按原分片扫描训练索引，在 7017、11165 两张图复现警告。两张均可加载、按原流程处理方向并转为 RGB。损坏元数据的成因未查明。三组索引审计确认没有因警告丢图。保留原预处理，未修写源图片。
 
 **运行环境提示**　另有 Triton 默认浮点融合配置及 Java Nashorn 后续版本弃用提示。本次环境下三组全量评分均正常结束。原始日志保存在训练机，仓库文本副本仅清理行尾空格。
+
+## ISSUE-22 · 和北邮往届相比，这轮强化学习的效果如何
+
+> 看看北邮之前神经网络课程设计里，强化学习选相同路径的都是怎么做的。我感觉我们这个效果有点不太好。
+
+**查证**　2026-12-21 核对公开仓库的学校归属、数据集、奖励实现和结果。已确认的三份北邮项目均为服饰描述，无法与 FoodLens 按绝对分数排名。
+
+- [EmberNoWeither 的训练代码](https://github.com/EmberNoWeither/image_prompt/blob/main/model/ImagePromptGenerator.py#L65-L110)将 BLEU-4 与 METEOR 按 0.7 和 0.3 相加，比较采样句与贪心句。作者在[项目说明](https://github.com/EmberNoWeither/image_prompt)中报告得分提高但不同图输出趋同。本组主要是句内重复，两类问题应分开查。
+- [l1cacheDell 的方法与表 4.2](https://github.com/l1cacheDell/Image-Caption-nndl-2023#42-rl-benchmarks)保留交叉熵、注意力项，加入按批标准化的 METEOR 奖励项。公开片段取标注词概率。部分配置 ROUGE-L 提高、BLEU-4 降低。
+- [Conqueror712 的结题报告](https://github.com/Conqueror712/Image-Caption/blob/main/doc/NNDL课设_结题报告.ipynb)称使用 SCST，但报告中的奖励函数直接返回 CIDEr 总分，未展示减去贪心基线，PDF 第 44 页缺强化学习结果图。[Transformer 示例](https://github.com/Conqueror712/Image-Caption/blob/main/Ex2_RL-Loss/Model2_RL-Loss.py#L55-L69)按词是否匹配给分。未采信具体提升幅度。
+- [同题 FoodLens 报告](https://github.com/aslinn119/Foodlen/blob/main/experiments/scst/REPORT.md)冻结 ViT，比较 SCST 和等更新次数的继续交叉熵训练。未确认学校归属。其 SCST 与原起点的区间跨零，低于继续交叉熵。分词、切分及缩放不同。
+
+**补查**　相同三词元禁重条件下，按原验证图逐图配对重采样 2,000 次。E1a 相对 E0 的 CIDEr-D 差 +8.45，95% 区间 [+5.59,+11.54]，标准名少 28 条。E2 相对 E0 差 +4.16，区间 [+1.30,+7.13]，标准名多 108 条，但相邻同词多 23 条。E2 相对 E1b 差 +1.93，区间 [−0.38,+4.22]。禁重属于查看结果后的诊断，仅适用于当前训练种子和验证集。
+
+**下一步建议**　先做等步数继续交叉熵对照，将额外训练和目标函数变化分开。再评估混合损失能否减少重复。保留盲评判定事实质量。本轮只查证并重算，未改训练方案。

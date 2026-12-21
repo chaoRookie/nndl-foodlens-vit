@@ -1,0 +1,80 @@
+import copy
+import torch
+import pytest
+from config import Config
+from decoder import TransformerDecoder
+from encoder import ViTEncoder
+from grpo.reward import Names, Cider
+from grpo.policy import Policy, advantages, objective, sample, logp
+
+
+def test_rule():
+    r = Names(["takoyaki","chicken_salad","chinese_chicken_salad","deep-fried_peanuts","apple_strudel"], {"apple_strudel":["apple strudels"]})
+    assert r.score("golden takoyaki with deep fried peanuts", "takoyaki") == 1
+    assert r.score("some deep fried peanuts", "takoyaki") == -1
+    assert r.score("a chinese chicken salad", "chicken_salad") == 0
+    assert r.score("apple strudels", "apple_strudel") == 1
+    for text in ["not takoyaki","takoyaki or deep fried peanuts","deep fried peanuts takoyaki","some food","takoyakix"]:
+        assert r.score(text, "takoyaki") == 0
+
+
+def test_reward_equivalence():
+    from pycocoevalcap.cider.cider import Cider as Original
+    refs = {0:"red red fruit on a table",1:"fresh fruit and bread",2:"some bread on a table",3:"one"}
+    score = Cider(refs)
+    pred = ["red red red fruit on a table","fresh fruit","","one"]
+    _, expected = Original().compute_score({i:[s] for i,s in refs.items()}, {i:[s] for i,s in enumerate(pred)})
+    assert [score(i,s) for i,s in enumerate(pred)] == pytest.approx(expected)
+
+
+def test_group():
+    out = advantages(torch.tensor([[-1.,-1.],[0.,1.],[3.,1.]]))
+    assert out.tolist() == [[0.,0.],[-1.,1.],[1.,-1.]]
+
+
+def test_clip():
+    current = torch.tensor([[2.,0.],[.5,0.]]).clamp_min(.01).log()
+    loss, kl = objective(current, torch.zeros_like(current), current, torch.tensor([[True,False]]*2), torch.tensor([1.,-1.]))
+    assert loss.item() == pytest.approx(-.2)
+    assert kl.item() == 0
+
+
+def test_update(tmp_path):
+    torch.manual_seed(72)
+    policy = Policy(ViTEncoder(16,8,embed_dim=16,num_layers=1,num_heads=2), TransformerDecoder(12,16,1,2,32), 3,16).eval()
+    cfg = Config(min_len=1,max_len=12)
+    imgs = torch.randn(2,3,16,16)
+    labels = torch.tensor([1,2])
+    opt = policy.optimizer()
+    memory = policy.enc(imgs)
+    ids, old, mask = sample(policy.dec,memory,cfg,4)
+    assert not (ids[:,0]<4).any()
+    assert (ids[~mask]==0).all()
+    assert (mask[:,1:] == (mask[:,:-1] & ids[:,:-1].ne(3))).all()
+    current, cls = policy(imgs,ids,mask,cfg,labels)
+    torch.testing.assert_close(old,current,atol=1e-5,rtol=1e-5)
+    cls.backward(retain_graph=True)
+    assert all(p.grad is None for p in policy.dec.parameters())
+    assert policy.enc.cls_token.grad.abs().sum() > 0
+    opt.zero_grad(set_to_none=True)
+    pg,_ = objective(current,old,old,mask,advantages(torch.randn(2,4)))
+    pg.backward(retain_graph=True)
+    assert policy.head.weight.grad is None
+    assert policy.enc.patch_embed.proj.weight.grad.abs().sum() > 0
+    opt.zero_grad(set_to_none=True)
+    initial = policy.head.weight.detach().clone()
+    (pg+.1*cls).backward()
+    opt.step()
+    assert not torch.equal(initial,policy.head.weight)
+    torch.save(policy.state_dict(),tmp_path/"net.pt")
+    restored = copy.deepcopy(policy)
+    restored.head.reset_parameters()
+    restored.load_state_dict(torch.load(tmp_path/"net.pt",weights_only=True))
+    torch.testing.assert_close(restored(imgs,ids,mask,cfg,labels)[1], policy(imgs,ids,mask,cfg,labels)[1])
+
+
+def test_conflicting_reference():
+    r = Names(["ayam_goreng", "fried_chicken", "takoyaki"])
+    r.screen([("some fried chicken", "ayam_goreng")])
+    assert r.score("fried chicken", "ayam_goreng") == 0
+    assert r.score("fried chicken", "takoyaki") == -1
